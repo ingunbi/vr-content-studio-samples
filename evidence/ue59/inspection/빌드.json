@@ -1,0 +1,12 @@
+{
+  "engine": "5.9.0-61469031+++UE5+Release-5.9",
+  "configuration": "Development",
+  "platform": "Win64",
+  "containers": [
+    "pak",
+    "iostore"
+  ],
+  "map": "/Game/Inspection/L_VRInspection",
+  "package_success": true,
+  "binary_sha256": "6856fca4bdd6c07f22cdc898a022cc286f552a86fab0688f6b972d99199f66b4"
+}

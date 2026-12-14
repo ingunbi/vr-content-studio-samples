@@ -1,0 +1,166 @@
+{
+  "engine": "5.9.0-61469031+++UE5+Release-5.9",
+  "mode": "editor standalone",
+  "headset": false,
+  "steps": [
+    {
+      "step": "initial",
+      "keys": [],
+      "focus": "lamp",
+      "confirmed": [],
+      "progress": "0/3",
+      "target_confirmed": {
+        "0": false,
+        "1": false,
+        "2": false
+      }
+    },
+    {
+      "step": "aim_lamp",
+      "keys": [
+        "Four"
+      ],
+      "focus": "lamp",
+      "confirmed": [],
+      "progress": "0/3",
+      "target_confirmed": {
+        "0": false,
+        "1": false,
+        "2": false
+      }
+    },
+    {
+      "step": "lamp",
+      "keys": [
+        "Enter"
+      ],
+      "focus": "lamp",
+      "confirmed": [
+        "AirLamp"
+      ],
+      "progress": "1/3",
+      "target_confirmed": {
+        "0": false,
+        "1": false,
+        "2": true
+      }
+    },
+    {
+      "step": "duplicate",
+      "keys": [
+        "Enter"
+      ],
+      "focus": "lamp",
+      "confirmed": [
+        "AirLamp"
+      ],
+      "progress": "1/3",
+      "target_confirmed": {
+        "0": false,
+        "1": false,
+        "2": true
+      }
+    },
+    {
+      "step": "door",
+      "keys": [
+        "One",
+        "Enter"
+      ],
+      "focus": "door",
+      "confirmed": [
+        "AirLamp",
+        "DoorLock"
+      ],
+      "progress": "2/3",
+      "target_confirmed": {
+        "0": true,
+        "1": false,
+        "2": true
+      }
+    },
+    {
+      "step": "complete",
+      "keys": [
+        "Two",
+        "Enter"
+      ],
+      "focus": "breaker",
+      "confirmed": [
+        "AirLamp",
+        "DoorLock",
+        "Breaker"
+      ],
+      "progress": "3/3",
+      "target_confirmed": {
+        "0": true,
+        "1": true,
+        "2": true
+      }
+    },
+    {
+      "step": "aim_reset",
+      "keys": [
+        "Three"
+      ],
+      "focus": "reset",
+      "confirmed": [
+        "AirLamp",
+        "DoorLock",
+        "Breaker"
+      ],
+      "progress": "3/3",
+      "target_confirmed": {
+        "0": true,
+        "1": true,
+        "2": true
+      }
+    },
+    {
+      "step": "reset",
+      "keys": [
+        "Enter"
+      ],
+      "focus": "reset",
+      "confirmed": [],
+      "progress": "0/3",
+      "target_confirmed": {
+        "0": false,
+        "1": false,
+        "2": false
+      }
+    },
+    {
+      "step": "breaker_after_reset",
+      "keys": [
+        "Two",
+        "Enter"
+      ],
+      "focus": "breaker",
+      "confirmed": [
+        "Breaker"
+      ],
+      "progress": "1/3",
+      "target_confirmed": {
+        "0": false,
+        "1": true,
+        "2": false
+      }
+    },
+    {
+      "step": "reset_again",
+      "keys": [
+        "Three",
+        "Enter"
+      ],
+      "focus": "reset",
+      "confirmed": [],
+      "progress": "0/3",
+      "target_confirmed": {
+        "0": false,
+        "1": false,
+        "2": false
+      }
+    }
+  ]
+}

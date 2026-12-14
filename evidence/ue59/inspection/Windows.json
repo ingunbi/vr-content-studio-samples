@@ -1,0 +1,137 @@
+{
+  "engine": "5.9.0-61469031+++UE5+Release-5.9",
+  "mode": "Windows x64 Development",
+  "headset": false,
+  "steps": [
+    {
+      "step": "initial",
+      "keys": [],
+      "focus": null,
+      "confirmed": [],
+      "progress": "0/2",
+      "target_confirmed": {
+        "0": false,
+        "1": false
+      }
+    },
+    {
+      "step": "aim_door",
+      "keys": [
+        "One"
+      ],
+      "focus": "door",
+      "confirmed": [],
+      "progress": "0/2",
+      "target_confirmed": {
+        "0": false,
+        "1": false
+      }
+    },
+    {
+      "step": "door",
+      "keys": [
+        "Enter"
+      ],
+      "focus": "door",
+      "confirmed": [
+        "DoorLock"
+      ],
+      "progress": "1/2",
+      "target_confirmed": {
+        "0": true,
+        "1": false
+      }
+    },
+    {
+      "step": "duplicate",
+      "keys": [
+        "Enter"
+      ],
+      "focus": "door",
+      "confirmed": [
+        "DoorLock"
+      ],
+      "progress": "1/2",
+      "target_confirmed": {
+        "0": true,
+        "1": false
+      }
+    },
+    {
+      "step": "aim_breaker",
+      "keys": [
+        "Two"
+      ],
+      "focus": "breaker",
+      "confirmed": [
+        "DoorLock"
+      ],
+      "progress": "1/2",
+      "target_confirmed": {
+        "0": true,
+        "1": false
+      }
+    },
+    {
+      "step": "complete",
+      "keys": [
+        "Enter"
+      ],
+      "focus": "breaker",
+      "confirmed": [
+        "DoorLock",
+        "Breaker"
+      ],
+      "progress": "2/2",
+      "target_confirmed": {
+        "0": true,
+        "1": true
+      }
+    },
+    {
+      "step": "aim_reset",
+      "keys": [
+        "Three"
+      ],
+      "focus": "reset",
+      "confirmed": [
+        "DoorLock",
+        "Breaker"
+      ],
+      "progress": "2/2",
+      "target_confirmed": {
+        "0": true,
+        "1": true
+      }
+    },
+    {
+      "step": "reset",
+      "keys": [
+        "Enter"
+      ],
+      "focus": "reset",
+      "confirmed": [],
+      "progress": "0/2",
+      "target_confirmed": {
+        "0": false,
+        "1": false
+      }
+    },
+    {
+      "step": "breaker_after_reset",
+      "keys": [
+        "Two",
+        "Enter"
+      ],
+      "focus": "breaker",
+      "confirmed": [
+        "Breaker"
+      ],
+      "progress": "1/2",
+      "target_confirmed": {
+        "0": false,
+        "1": true
+      }
+    }
+  ]
+}
