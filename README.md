@@ -53,6 +53,6 @@ UE 5.9의 [점검실 결과](evidence/ue59/inspection)와 [표시등 확장 결�
 
 | 실습 소스 | 온라인 작품실 | Windows 다운로드 |
 |---|---|---|
-| [![실습 소스 QR](docs/qr/samples.png)](https://github.com/ingunbi/vr-content-studio-samples) | [![온라인 작품실 QR](docs/qr/studio.png)](https://ingunbi.github.io/vr-content-studio-samples/) | [![Windows 다운로드 QR](docs/qr/download.png)](https://github.com/ingunbi/vr-content-studio-samples/releases) |
+| [![실습 소스 QR](docs/qr/samples.png)](https://github.com/ingunbi/vr-content-studio-samples) | [![온라인 작품실 QR](docs/qr/studio.png)](https://ingunbi.github.io/vr-content-studio-samples/) | [![Windows 다운로드 QR](docs/qr/download.png)](https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.1.1) |
 
 동봉한 Three.js 0.160.1의 배포 조건은 [MIT 라이선스 전문](docs/vendor/THREE-LICENSE.txt)에서 확인할 수 있습니다. Unreal Engine 및 Epic Games의 VR 템플릿에는 [Unreal Engine 라이선스](https://www.unrealengine.com/eula/unreal)가 적용됩니다.
