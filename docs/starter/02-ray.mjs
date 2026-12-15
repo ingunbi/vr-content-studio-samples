@@ -19,13 +19,20 @@ export function instrument(env) {
   const candidates = [...targets,mask];
   const caster = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
+  const surfaces = [], intersections = [];
   function visible(mesh) {
     for(let p=mesh;p;p=p.parent) if(!p.visible) return false;
     return true;
   }
   function nearest() {
-    env.scene.updateMatrixWorld(true);
-    return caster.intersectObjects(candidates.filter(visible),false)[0] || null;
+    surfaces.length=0;
+    intersections.length=0;
+    for(const candidate of candidates){
+      if(!visible(candidate))continue;
+      candidate.updateWorldMatrix(true,false);
+      surfaces.push(candidate);
+    }
+    return caster.intersectObjects(surfaces,false,intersections)[0] || null;
   }
   function fromPointer(e) {
     const rect = env.canvas.getBoundingClientRect();

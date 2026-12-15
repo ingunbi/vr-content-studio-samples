@@ -1,0 +1,104 @@
+{
+  "browser": "158.0.8127.109",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "measurement": "Median of 8 desktop WebGL rendered frames per matching scene, no quality or FPS option.",
+  "desktop": {
+    "v1.1.0": {
+      "starter4": {
+        "calls": 53,
+        "triangles": 626,
+        "lines": 0,
+        "updates": 1,
+        "casts": 0,
+        "width": 1126,
+        "height": 438
+      },
+      "gallery": {
+        "calls": 303,
+        "triangles": 24810,
+        "lines": 0,
+        "updates": 2,
+        "casts": 1,
+        "width": 1280,
+        "height": 800
+      },
+      "repair": {
+        "calls": 117,
+        "triangles": 12162,
+        "lines": 0,
+        "updates": 2,
+        "casts": 1,
+        "width": 1280,
+        "height": 800
+      },
+      "sound": {
+        "calls": 150,
+        "triangles": 4042,
+        "lines": 108,
+        "updates": 2,
+        "casts": 1,
+        "width": 1280,
+        "height": 800
+      },
+      "post": {
+        "calls": 410,
+        "triangles": 9166,
+        "lines": 7,
+        "updates": 2,
+        "casts": 1,
+        "width": 1280,
+        "height": 800
+      }
+    },
+    "working": {
+      "starter4": {
+        "calls": 16,
+        "triangles": 626,
+        "lines": 0,
+        "updates": 1,
+        "casts": 0,
+        "width": 1126,
+        "height": 438
+      },
+      "gallery": {
+        "calls": 39,
+        "triangles": 24834,
+        "lines": 0,
+        "updates": 1,
+        "casts": 1,
+        "width": 1280,
+        "height": 800
+      },
+      "repair": {
+        "calls": 48,
+        "triangles": 12006,
+        "lines": 0,
+        "updates": 1,
+        "casts": 1,
+        "width": 1280,
+        "height": 800
+      },
+      "sound": {
+        "calls": 40,
+        "triangles": 4042,
+        "lines": 108,
+        "updates": 1,
+        "casts": 1,
+        "width": 1280,
+        "height": 800
+      },
+      "post": {
+        "calls": 64,
+        "triangles": 9526,
+        "lines": 7,
+        "updates": 1,
+        "casts": 1,
+        "width": 1280,
+        "height": 800
+      }
+    }
+  }
+}

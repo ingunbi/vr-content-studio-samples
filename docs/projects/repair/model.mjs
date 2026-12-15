@@ -26,8 +26,9 @@ export function sample(gain) {
 }
 
 export function createBench() {
-  let state;
+  let state, scanRaw;
   function reset() {
+    scanRaw=null;
     state = {
       parts: Object.fromEntries(PARTS.map(p => [p.id, { angle: p.angle, mounted: false }])),
       selected: null, gain: 1, dark: null, status: 'assembly', elapsed: 0,
@@ -99,17 +100,19 @@ export function createBench() {
   function scan() {
     if (busy()) return false;
     if (!allIn() || !state.dark) { state.note = '광로 세 곳을 연결하고 현재 노출에서 암전을 실행하세요.'; return false; }
+    scanRaw=sample(state.gain).raw;
     state.status = 'scanning'; state.elapsed = 0; state.peak = null; state.saturated = 0; state.bars.fill(0);
     state.note = '검출기를 읽고 있습니다.'; return true;
   }
   function tick(dt) {
     if (!busy() || !Number.isFinite(dt) || dt < 0) return false;
+    const start = Math.floor(state.elapsed / SCAN_TIME * BINS);
     state.elapsed = Math.min(SCAN_TIME, state.elapsed + dt);
-    const {raw} = sample(state.gain);
     const end = Math.floor(state.elapsed / SCAN_TIME * BINS);
-    for (let i = 0; i < end; ++i) state.bars[i] = Math.max(0, raw[i] - state.dark[i]);
+    for (let i = start; i < end; ++i) state.bars[i] = Math.max(0, scanRaw[i] - state.dark[i]);
     if (end === BINS) {
-      state.saturated = raw.filter(n => n === 255).length;
+      state.saturated = scanRaw.filter(n => n === 255).length;
+      scanRaw=null;
       state.status = state.saturated ? 'clipped' : 'measured';
       if (!state.saturated) state.peak = wavelength(state.bars.indexOf(Math.max(...state.bars)));
       state.note = state.saturated ? '포화 '+state.saturated+'칸 · 노출을 낮추고 암전부터 다시 측정하세요.' :

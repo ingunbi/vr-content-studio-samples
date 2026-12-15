@@ -1,6 +1,7 @@
 import * as THREE from '../../vendor/three.module.js';
 import {createRoute,ports,lanes,tide} from './route.mjs';
 import {reviewPlan,decodePlan} from './chart-model.mjs';
+import {batchStaticMeshes} from '../static-meshes.mjs';
 
 const paint = color=>new THREE.MeshStandardMaterial({color,roughness:.85,flatShading:true});
 function solid(parent,geo,mat,x,y,z){
@@ -28,8 +29,10 @@ export function build(api) {
     box(p,wood,x,.25*s,z,.09*s,.53*s,.09*s);
     cone(p,pine,x,.46*s,z,.32*s,.62*s,7);cone(p,leaf,x,.71*s,z,.24*s,.59*s,7);
   }
-  function island(x,z,size,detail){
-    const g=group(root,x,-.04,z),sx=size*(.9+rand()*.2);
+  // Keep each half of the horizon separately culled when looking away.
+  const coast=group(root),distantCoasts=[group(root),group(root)];
+  function island(x,z,size,detail,parent=coast){
+    const g=group(parent,x,-.04,z),sx=size*(.9+rand()*.2);
     const base=drum(g,stone,0,0,0,sx*.92,sx,.37,8);base.scale.z=.71;
     const fringe=drum(g,sand,0,.16,0,sx*.91,sx*.99,.14,8);fringe.scale.z=.72;
     const top=drum(g,grass,0,.245,0,sx*.83,sx*.92,.10,8);top.scale.z=.7;
@@ -38,7 +41,6 @@ export function build(api) {
       const a=rand()*Math.PI*2;const rock=solid(g,new THREE.DodecahedronGeometry(size*(.05+rand()*.11)),i%2?stone:stone2,Math.cos(a)*sx,0,Math.sin(a)*sx*.72);rock.scale.y=1.4;
     }
     if(detail)detail(land);
-    return g;
   }
   function cottage(p,x,z,s,roof){
     box(p,cream,x,.21*s,z,.58*s,.42*s,.42*s);
@@ -56,10 +58,11 @@ export function build(api) {
   island(3.09,1.52,.90,p=>{cottage(p,.13,-.12,.74,slate);tree(p,.36,.21,.70);});
   for(let i=0;i<8;i++){
     const x=-15+4.3*i,z=-10-rand()*2.3, r=1.4+rand()*1.8;
-    island(x,z,r,p=>{for(let j=0;j<7;j++)tree(p,(rand()-.5)*r,(rand()-.5)*r*.62,1+rand());});
+    island(x,z,r,p=>{for(let j=0;j<7;j++)tree(p,(rand()-.5)*r,(rand()-.5)*r*.62,1+rand());},distantCoasts[i<4?0:1]);
   }
   const shoal=group(root,.14,-.04,-1.64);
   for(let i=0;i<15;i++){const r=solid(shoal,new THREE.DodecahedronGeometry(.08+rand()*.10),stone2,(rand()-.5)*1.45,rand()*.1,(rand()-.5)*.42);r.scale.y=.85;}
+  batchStaticMeshes(shoal);
   function tag(id,text,x,y,z,w,h,background,fn){
     const plate=api.makeLabel(text,{width:w,height:h,fontSize:62,color:'#fffaf0',background});
     plate.position.set(x,y,z);plate.name='post.'+id;plate.rotation.x=-.15;root.add(plate);
@@ -67,23 +70,40 @@ export function build(api) {
     return plate;
   }
   for(const [id,p] of Object.entries(ports)){
-    const dock=group(root,p.x,.08,p.z);
+    const dock=group(coast,p.x,.08,p.z);
     if(id==='buoy'){drum(dock,cream,0,.08,0,.085,.13,.23);cone(dock,red,0,.30,0,.08,.16,8);}
     else {box(dock,wood,0,.025,0,.55,.05,.27);for(let i=-2;i<=2;i++)box(dock,sand,i*.095,.058,0,.082,.02,.29);}
     tag(id,p.name,p.x,.78,p.z+.08,1.06,.28,'#234652',()=>route.append(id));
   }
+  batchStaticMeshes(coast);
+  for(const shore of distantCoasts)batchStaticMeshes(shore);
+
+  const waterways=new Map();
   for(const [a,b,,rule] of lanes){
-    const s=ports[a],e=ports[b],v=[new THREE.Vector3(s.x,-.015,s.z),new THREE.Vector3(e.x,-.015,e.z)];
-    const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(v),new THREE.LineDashedMaterial({color:rule?0xffac55:0xc8ece3,dashSize:.10,gapSize:.10}));
-    line.computeLineDistances();root.add(line);
+    const color=rule?0xffac55:0xc8ece3;
+    if(!waterways.has(color))waterways.set(color,{positions:[],distances:[]});
+    const {positions,distances}=waterways.get(color);
+    const s=ports[a],e=ports[b];
+    positions.push(s.x,-.015,s.z,e.x,-.015,e.z);
+    // Each waterway starts its dash pattern at zero even when drawn as one batch.
+    distances.push(0,Math.hypot(e.x-s.x,e.z-s.z));
+  }
+  for(const [color,{positions,distances}] of waterways){
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+    geometry.setAttribute('lineDistance',new THREE.Float32BufferAttribute(distances,1));
+    const material=new THREE.LineDashedMaterial({color,dashSize:.10,gapSize:.10});
+    root.add(new THREE.LineSegments(geometry,material));
   }
   const boat=group(root);boat.scale.setScalar(1.18);
   const hull=drum(boat,red,0,0,0,.21,.125,.15,8);hull.scale.z=1.82;
   box(boat,cream,0,.14,.01,.25,.19,.31);box(boat,slate,0,.256,.02,.28,.045,.32);
   box(boat,teal,0,.175,.171,.18,.079,.012);drum(boat,dark,0,.32,-.11,.045,.055,.13,8);
   box(boat,wood,0,.245,.22,.025,.35,.025);box(boat,yellow,.065,.382,.22,.13,.08,.015);
+  batchStaticMeshes(boat);
   const wake=new THREE.Group();boat.add(wake);
   for(const side of [-1,1]){const m=box(wake,cream,side*.16,-.03,-.42,.026,.014,.24);m.rotation.y=-side*.32;}
+  batchStaticMeshes(wake);
   const flags={};
   for(const id of ['bell','east']){
     const p=ports[id],flag=group(root,p.x-.25,.16,p.z-.25);drum(flag,wood,0,.27,0,.018,.018,.55);box(flag,yellow,.14,.47,0,.27,.15,.02);flags[id]=flag;
@@ -107,6 +127,7 @@ export function build(api) {
     }
     for(const [id,f] of Object.entries(flags))f.visible=!s.delivered.includes(id);
     wake.visible=s.mode==='sail'&&!s.leg.wait;
+    shoal.position.y=tide(s.time)==='high'?-.11:-.025;
   }
   function reset(){
     route.reset();
@@ -115,11 +136,16 @@ export function build(api) {
   }
   api.onFrame(dt=>{
     elapsed+=dt;seaMaterial.uniforms.clock.value=elapsed;
-    const beforeTime=route.read().time,beforeMode=route.read().mode;
-    route.advance(dt);
-    const p=route.position();boat.position.set(p.x,.19+Math.sin(elapsed*3.1)*.012,p.z);boat.rotation.y=p.angle;boat.rotation.z=Math.sin(elapsed*2.1)*.024;
-    if(beforeMode==='sail' && (route.read().time!==beforeTime || route.read().mode!==beforeMode))refresh();
-    shoal.position.y=(tide(route.read().time)==='high'?-.11:-.025);
+    const state=route.read();
+    if(state.mode==='sail'){
+      const beforeTime=state.time;
+      route.advance(dt);
+      if(state.time!==beforeTime || state.mode!=='sail')refresh();
+    }
+    const p=state.leg?route.position():ports[state.at];
+    boat.position.set(p.x,.19+Math.sin(elapsed*3.1)*.012,p.z);
+    boat.rotation.y=p.angle??0;
+    boat.rotation.z=Math.sin(elapsed*2.1)*.024;
   });
   reset();
   function loadRoute(input){

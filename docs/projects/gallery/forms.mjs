@@ -1,4 +1,5 @@
 import * as THREE from '../../vendor/three.module.js';
+import { batchStaticMeshes } from '../static-meshes.mjs';
 
 const metal = (color, roughness = .57, metalness = .35) => new THREE.MeshStandardMaterial({color, roughness, metalness});
 const glow = color => new THREE.MeshBasicMaterial({color});
@@ -24,6 +25,7 @@ export function plinth(parent,x,z) {
     const a = i*Math.PI/12;
     rod(g,[.79*Math.cos(a),.61,.79*Math.sin(a)],[.84*Math.cos(a),.29,.84*Math.sin(a)],.009,band);
   }
+  batchStaticMeshes(g);
   return g;
 }
 
@@ -85,7 +87,11 @@ function route() {
   mesh(g,new THREE.SphereGeometry(.032,10,8),white,xs[4],ys[4],zs[4]+.039);
   rod(g,[-.38,-.86,0],[-.38,-.51,.11],.03,brass);rod(g,[.38,-.86,0],[.38,-.51,.11],.03,brass);return g;
 }
-export function artifact(id) {return ({ring,mirror,route}[id])();}
+export function artifact(id) {
+  const group = ({ring,mirror,route}[id])();
+  batchStaticMeshes(group);
+  return group;
+}
 
 function rng(seed=29){
   return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
@@ -137,4 +143,5 @@ export function architecture(api) {
   box(g,7.1,3.9,.25,stone,12,1.91,-2.04);
   box(g,6.4,3.16,.12,dark,12,1.86,-1.86);
   for(const x of [8.8,15.2])box(g,.025,2.9,.05,brass,x,1.85,-1.76);
+  batchStaticMeshes(g);
 }

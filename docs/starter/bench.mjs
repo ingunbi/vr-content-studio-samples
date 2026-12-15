@@ -1,4 +1,5 @@
 import * as THREE from '../vendor/three.module.js';
+import {configureXR} from '../xr-performance.mjs';
 const params = new URLSearchParams(location.search);
 const index = Number(params.get('step') || 1) - 1;
 const stages = ['./01-room.mjs','./02-ray.mjs','./03-press.mjs','./04-xr.mjs'];
@@ -28,6 +29,7 @@ async function start() {
   camera.position.y = 1.6;
   rig.add(camera);
   scene.add(rig);
+  const sampleXR = configureXR(renderer,camera,params);
   function resize() {
     if (renderer.xr.isPresenting) return;
     const w = viewport.clientWidth, h = viewport.clientHeight;
@@ -43,6 +45,7 @@ async function start() {
     say(text) { if(readout.textContent !== text) readout.textContent = text; }};
   const app = steps.build(env);
   renderer.setAnimationLoop((time, frame) => {
+    sampleXR?.(time,frame);
     app.frame?.(time, frame);
     renderer.render(scene,camera);
   });

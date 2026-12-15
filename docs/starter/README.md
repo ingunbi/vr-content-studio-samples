@@ -1,6 +1,6 @@
 # 시선 측정실
 
-압축을 푼 뒤 vendor와 starter가 함께 들어 있는 상위 폴더에서 서버를 시작한다.
+압축을 푼 뒤 vendor와 starter 폴더, xr-performance.mjs가 함께 들어 있는 상위 폴더에서 서버를 시작한다.
 
 ```text
 python -m http.server 8000 --bind 127.0.0.1
@@ -13,3 +13,9 @@ python -m http.server 8000 --bind 127.0.0.1
 Node가 있으면 starter 폴더에서 `node --test tests/latch.test.mjs`로 두 입력원과 취소 시나리오를 검증한다. Python용 Playwright와 Chrome이 준비된 환경에서는 `python tests/desktop.py http://127.0.0.1:8000`으로 네 페이지를 재생한다. 이 명령은 figures의 데스크톱 시험 화면과 tests/desktop-result.json을 다시 쓴다. 기기 추적과 착용 시험은 별도로 수행해야 한다.
 
 도해를 다시 그릴 때는 Python용 Pillow를 설치한 뒤 starter에서 `python tests/plates.py`를 실행한다. 네 작품의 비교 그림은 같은 위치에서 `python tests/profile.py http://127.0.0.1:8000`으로 만든다. 한글 레이블이 있는 그림에는 맑은 고딕 또는 사용 가능한 한글 글꼴이 필요하다. 기본 글꼴이 없는 환경에서는 VR_KOREAN_FONT 환경변수로 설치된 한글 TTF나 TTC 파일의 전체 경로를 지정한다.
+
+## 프레임 측정
+
+`starter/?step=4&fps=1`로 열고 VR에 입장하면 WebXR 콜백 속도가 오른쪽 위에 표시됩니다. `&quality=light`를 더하면 권장 가로·세로 크기의 85%로 렌더링을 요청합니다. 기본 입장 크기는 100%입니다. 같은 옵션을 네 작품의 `?project=작품ID` 뒤에도 사용할 수 있습니다.
+
+`tests/profile-result.json`은 v1.1.1의 첫 화면에서 측정한 값입니다. 세로 시야각 57°와 39°에서 네 작품 모두 드로 콜 수가 같았습니다. 39°에서 화면 가장자리가 달라졌는지, 숨긴 판을 다시 보이면 처음 수치로 돌아오는지도 확인하세요. 이전 실습 자료의 그림과 비교할 때는 각 버전에서 파일을 따로 풀어 실행하세요.

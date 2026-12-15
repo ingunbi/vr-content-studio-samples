@@ -1,0 +1,166 @@
+{
+  "setup": "UE 5.9.0 x64 Development, d3d12, RTX 3090, -emulatestereo -RenderOffscreen -DesktopInspection -nohmd -NoSound -ForceRes -ResX=4128 -ResY=2272, no Quest runtime. CSV capture 480 frames after 100 warmup frames. Two launches per version, ABBA order, same flags and map. Times in ms.",
+  "headset": false,
+  "runs": {
+    "base": {
+      "original": {
+        "FrameTime": {
+          "avg": 3.986,
+          "median": 3.856,
+          "p95": 6.561,
+          "p99": 12.045,
+          "over_13_89ms": 3
+        },
+        "GPUTime": {
+          "avg": 3.649,
+          "median": 3.654,
+          "p95": 3.695,
+          "p99": 3.714,
+          "over_13_89ms": 0
+        },
+        "GameThreadTime": {
+          "avg": 1.607,
+          "median": 1.185,
+          "p95": 2.385,
+          "p99": 9.773,
+          "over_13_89ms": 2
+        },
+        "RenderThreadTime": {
+          "avg": 3.74,
+          "median": 3.859,
+          "p95": 4.072,
+          "p99": 4.163,
+          "over_13_89ms": 0
+        },
+        "RHIThreadTime": {
+          "avg": 1.568,
+          "median": 1.553,
+          "p95": 1.757,
+          "p99": 2.119,
+          "over_13_89ms": 0
+        },
+        "localMemoryMedianMB": 1488.8,
+        "n": 960
+      },
+      "optimized": {
+        "FrameTime": {
+          "avg": 3.287,
+          "median": 2.995,
+          "p95": 8.332,
+          "p99": 11.267,
+          "over_13_89ms": 2
+        },
+        "GPUTime": {
+          "avg": 2.777,
+          "median": 2.795,
+          "p95": 2.837,
+          "p99": 2.873,
+          "over_13_89ms": 0
+        },
+        "GameThreadTime": {
+          "avg": 1.639,
+          "median": 1.218,
+          "p95": 2.457,
+          "p99": 9.864,
+          "over_13_89ms": 2
+        },
+        "RenderThreadTime": {
+          "avg": 2.996,
+          "median": 3.001,
+          "p95": 3.341,
+          "p99": 3.558,
+          "over_13_89ms": 0
+        },
+        "RHIThreadTime": {
+          "avg": 1.586,
+          "median": 1.567,
+          "p95": 1.803,
+          "p99": 1.993,
+          "over_13_89ms": 0
+        },
+        "localMemoryMedianMB": 957.1,
+        "n": 960
+      }
+    },
+    "air": {
+      "original": {
+        "FrameTime": {
+          "avg": 4.121,
+          "median": 3.931,
+          "p95": 6.118,
+          "p99": 12.158,
+          "over_13_89ms": 3
+        },
+        "GPUTime": {
+          "avg": 3.78,
+          "median": 3.718,
+          "p95": 3.805,
+          "p99": 5.481,
+          "over_13_89ms": 0
+        },
+        "GameThreadTime": {
+          "avg": 1.793,
+          "median": 1.364,
+          "p95": 2.84,
+          "p99": 9.724,
+          "over_13_89ms": 2
+        },
+        "RenderThreadTime": {
+          "avg": 3.879,
+          "median": 3.94,
+          "p95": 4.344,
+          "p99": 5.778,
+          "over_13_89ms": 0
+        },
+        "RHIThreadTime": {
+          "avg": 1.781,
+          "median": 1.745,
+          "p95": 2.064,
+          "p99": 2.451,
+          "over_13_89ms": 0
+        },
+        "localMemoryMedianMB": 1486.0,
+        "n": 960
+      },
+      "optimized": {
+        "FrameTime": {
+          "avg": 3.383,
+          "median": 3.081,
+          "p95": 4.548,
+          "p99": 11.252,
+          "over_13_89ms": 2
+        },
+        "GPUTime": {
+          "avg": 2.797,
+          "median": 2.804,
+          "p95": 2.875,
+          "p99": 2.89,
+          "over_13_89ms": 0
+        },
+        "GameThreadTime": {
+          "avg": 1.758,
+          "median": 1.328,
+          "p95": 2.581,
+          "p99": 9.917,
+          "over_13_89ms": 2
+        },
+        "RenderThreadTime": {
+          "avg": 3.104,
+          "median": 3.091,
+          "p95": 3.538,
+          "p99": 3.758,
+          "over_13_89ms": 0
+        },
+        "RHIThreadTime": {
+          "avg": 1.778,
+          "median": 1.751,
+          "p95": 2.073,
+          "p99": 2.283,
+          "over_13_89ms": 0
+        },
+        "localMemoryMedianMB": 957.5,
+        "n": 960
+      }
+    }
+  }
+}

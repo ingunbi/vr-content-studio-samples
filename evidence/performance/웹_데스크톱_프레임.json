@@ -1,0 +1,71 @@
+{
+  "test": "Chrome desktop, 1280x800, DPR 1, initial view, first 30 frames discarded, 120 intervals per scene. Frame intervals observed by Scene.onAfterRender. No WebXR session.",
+  "headset": false,
+  "runs": {
+    "v1.1.0": {
+      "starter4": {
+        "fps": 60.0,
+        "median_ms": 16.7,
+        "p95_ms": 16.8,
+        "over_25ms": 0
+      },
+      "gallery": {
+        "fps": 60.0,
+        "median_ms": 16.7,
+        "p95_ms": 17.1,
+        "over_25ms": 0
+      },
+      "repair": {
+        "fps": 60.0,
+        "median_ms": 16.7,
+        "p95_ms": 17,
+        "over_25ms": 0
+      },
+      "sound": {
+        "fps": 60.0,
+        "median_ms": 16.7,
+        "p95_ms": 17,
+        "over_25ms": 0
+      },
+      "post": {
+        "fps": 60.0,
+        "median_ms": 16.7,
+        "p95_ms": 17.2,
+        "over_25ms": 0
+      }
+    },
+    "working": {
+      "starter4": {
+        "fps": 60.0,
+        "median_ms": 16.7,
+        "p95_ms": 16.8,
+        "over_25ms": 0
+      },
+      "gallery": {
+        "fps": 60.0,
+        "median_ms": 16.6,
+        "p95_ms": 16.9,
+        "over_25ms": 0
+      },
+      "repair": {
+        "fps": 60.0,
+        "median_ms": 16.7,
+        "p95_ms": 16.9,
+        "over_25ms": 0
+      },
+      "sound": {
+        "fps": 60.0,
+        "median_ms": 16.7,
+        "p95_ms": 16.8,
+        "over_25ms": 0
+      },
+      "post": {
+        "fps": 60.0,
+        "median_ms": 16.7,
+        "p95_ms": 16.9,
+        "over_25ms": 0
+      }
+    }
+  },
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

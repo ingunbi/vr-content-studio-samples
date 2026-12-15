@@ -1,6 +1,7 @@
 import * as THREE from '../../vendor/three.module.js';
 import { CUES, STEMS, SIDES, LEVELS, CUE_SECONDS, X, Y, Z, openingScore, planScore } from './score.mjs';
 import { makeBuffer, poseListener, schedule } from './audio.mjs';
+import { batchStaticMeshes } from '../static-meshes.mjs';
 
 const COLORS = [0x64e5e4, 0xffcb72, 0xfc846b];
 const clamp = THREE.MathUtils.clamp;
@@ -85,13 +86,15 @@ export function build(api) {
   }
   skyline.texture.needsUpdate=true;
   const train = new THREE.Group(); group.add(train); train.position.set(-2.0,0,-5.56);
+  const bodywork=material(0x31525f,.35), stripe=material(0xc67f4e);
+  const dimWindow=glow(0x949e97), litWindow=glow(0xf1c487);
   for (const cx of [-2.32,2.32]) {
-    box(train,cx,1.13,0,4.5,1.52,1.30,material(0x31525f,.35));
+    box(train,cx,1.13,0,4.5,1.52,1.30,bodywork);
     box(train,cx,1.93,0,4.45,.15,1.22,steel);
-    box(train,cx,.74,.661,4.45,.13,.018,material(0xc67f4e));
+    box(train,cx,.74,.661,4.45,.13,.018,stripe);
     for(let i=0;i<6;i++) {
       const x=cx-1.78+i*.71;
-      box(train,x,1.43,.665,.60,.52,.025,glow(i%4===0?0x949e97:0xf1c487));
+      box(train,x,1.43,.665,.60,.52,.025,i%4===0?dimWindow:litWindow);
       box(train,x,1.43,.683,.027,.52,.018,steel);
     }
     for(const dx of [-1.44,1.44]) {
@@ -99,8 +102,12 @@ export function build(api) {
       wheel.rotation.x=Math.PI/2;
     }
   }
+  batchStaticMeshes(train);
   const marque = canvasPanel(group,0,3.05,-3.75,3.75,.67,1000,180);
+  let lastTitle, lastSubtitle;
   function stationSign(title,sub) {
+    if(title===lastTitle && sub===lastSubtitle)return;
+    lastTitle=title;lastSubtitle=sub;
     const c=marque.ctx;c.fillStyle='#132b3b';c.fillRect(0,0,1000,180);
     c.strokeStyle='#a68057';c.lineWidth=4;c.strokeRect(9,9,982,162);
     print(c,title,500,68,61,'#ffe9c5');print(c,sub,500,131,31,'#89d8d2');marque.texture.needsUpdate=true;
@@ -117,6 +124,7 @@ export function build(api) {
       i%4===0?.023:.014,i%4===0?.079:.043,.012,dark);
     tick.rotation.z=-theta;
   }
+  batchStaticMeshes(clock);
   const hand=new THREE.Group();clock.add(hand);
   box(hand,0,.125,.078,.022,.25,.014,dark);
   mesh(clock,new THREE.CircleGeometry(.032,20),warm,0,0,.095);
@@ -142,9 +150,11 @@ export function build(api) {
   box(group,0,1.04,-.26,4.45,1.27,.17,steel);
   box(group,0,.38,-.42,3.95,.72,.36,dark);
   box(group,0,1.70,-.22,4.54,.054,.23,brass);
+  batchStaticMeshes(group,group.children.filter(object=>object.isMesh));
   const buttons=[];
   let score, cue, track, muted, running, pending, completed, dead=false, token=0;
   let context=null, buffers=null, voices=null;
+  let idleStageDirty=true;
   function button(id,x,y,w,text,fn,selected=()=>false,tint='#efca92') {
     const p=canvasPanel(group,x,y,-.161,w,.224,480,88);
     const controlNames={'level-up':'세기 높이기',side:'음원 위치 바꾸기',mute:'무음 전환'};
@@ -153,10 +163,13 @@ export function build(api) {
   }
   function redraw(){
     for(const p of buttons){
-      const c=p.ctx,sel=p.selected();
+      const c=p.ctx,sel=Boolean(p.selected());
+      const label=typeof p.text==='function'?p.text():p.text;
+      if(p.lastLabel===label && p.lastSelection===sel)continue;
+      p.lastLabel=label;p.lastSelection=sel;
       c.fillStyle=sel?'#476264':'#152832';c.fillRect(0,0,480,88);
       c.strokeStyle=sel?p.tint:'#58717e';c.lineWidth=sel?8:3;c.strokeRect(4,4,472,80);
-      print(c,typeof p.text==='function'?p.text():p.text,240,42,41,sel?'#ffffff':p.tint);
+      print(c,label,240,42,41,sel?'#ffffff':p.tint);
       p.texture.needsUpdate=true;
     }
   }
@@ -166,6 +179,7 @@ export function build(api) {
     return clamp(clock-running.start,0,running.duration);
   }
   function readout(q=cue){
+    if(!running)idleStageDirty=true;
     const labels=score[q].map((cell,s)=>STEMS[s]+' '+cell.level).join('   ·   ');
     stationSign(running?(running.preview?'한 트랙 미리듣기':CUES[q]):'비 오는 밤의 소리극장',labels);
     const cell=score[cue][track];
@@ -276,12 +290,16 @@ export function build(api) {
   document.addEventListener('visibilitychange',hide);
   renderer.xr.addEventListener('sessionend',endXR);
   api.onFrame((dt,elapsed)=>{
-    if(dead)return;listen();
+    if(dead)return;
     rain.position.y=-(elapsed*.93 % .63);
-    if(!running){updateStage(cue,0,false);return;}
+    if(!running){
+      if(idleStageDirty){updateStage(cue,0,false);idleStageDirty=false;}
+      return;
+    }
     if(!running.visualOnly && context.state!=='running'){
       stop();api.announce('소리 장치가 일시 중단되어 공연을 멈췄습니다.');return;
     }
+    if(!running.visualOnly)listen();
     const t=progress(), q=running.preview?cue:Math.min(2,Math.floor(t/CUE_SECONDS));
     if(q!==running.lastCue){running.lastCue=q;readout(q);}
     updateStage(q,t,true);

@@ -8,5 +8,7 @@
   ],
   "map": "/Game/Inspection/L_VRInspection",
   "package_success": true,
-  "binary_sha256": "8089cee0eec4cb1e4687dfa777afc0e833317087e814fdc32345695ed88af418"
+  "binary_sha256": "aa74a9b373d27ff5ceca2707536686b6f8f5fa017c7012c202e36bcb3bfe2997",
+  "openxr_default_scale": 1,
+  "msaa": 2
 }

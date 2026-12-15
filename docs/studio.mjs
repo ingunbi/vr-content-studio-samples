@@ -1,4 +1,5 @@
 import * as THREE from './vendor/three.module.js';
+import {configureXR} from './xr-performance.mjs';
 
 const byId = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -15,11 +16,9 @@ if (Object.hasOwn(works, project)) {
   byId('library').hidden = false;
 }
 
-function makeLabel(text, {width=1, height=.22, color='#ffffff', background='transparent', fontSize=48}={}) {
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.max(256, Math.min(2048, Math.round(width / height * 192)));
-  canvas.height = 192;
+function paintLabel(canvas, text, {color='#ffffff', background='transparent', fontSize=48}={}) {
   const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
   ctx.fillStyle = background;
   ctx.fillRect(0,0,canvas.width,canvas.height);
   const lines = String(text).split('\n');
@@ -27,6 +26,13 @@ function makeLabel(text, {width=1, height=.22, color='#ffffff', background='tran
   ctx.font = '600 '+size+'px "Malgun Gothic",sans-serif';
   ctx.fillStyle = color; ctx.textAlign='center'; ctx.textBaseline='middle';
   lines.forEach((line,i)=>ctx.fillText(line,canvas.width/2,canvas.height/2+(i-(lines.length-1)/2)*size*1.2,canvas.width-12));
+}
+
+function makeLabel(text, {width=1, height=.22, ...style}={}) {
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(256, Math.min(2048, Math.round(width / height * 192)));
+  canvas.height = 192;
+  paintLabel(canvas,text,style);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace=THREE.SRGBColorSpace;
   return new THREE.Mesh(new THREE.PlaneGeometry(width,height),
@@ -47,6 +53,7 @@ async function start() {
   const camera=new THREE.PerspectiveCamera(57,1,.045,170);
   rig.position.set(0,0,4);camera.position.y=1.6;camera.rotation.order='YXZ';
   scene.add(root,rig);rig.add(camera);
+  const sampleXR=configureXR(renderer,camera,params);
   function size(){
     if(renderer.xr.isPresenting)return;
     const w=stage.clientWidth,h=stage.clientHeight;
@@ -54,9 +61,12 @@ async function start() {
   }
   size();window.addEventListener('resize',size);
   const hits=new Map(), frameListeners=[], actionListeners=[];
-  const caster=new THREE.Raycaster(), cursor=new THREE.Vector2(0,0), euler=new THREE.Quaternion();
+  const surfaces=[], intersections=[];
+  const noHit=Object.freeze({object:null,point:null,distance:5});
+  const caster=new THREE.Raycaster(), cursor=new THREE.Vector2(0,0);
   const mouseRay=new THREE.Ray();
   const devices=[], inputs=new Map(), pressed=new Map();
+  const xrCardStyle={width:1.12,height:.16,background:'rgba(9,20,31,.78)',fontSize:32};
   let recentDevice=null, gesture=null, rightDrag=null, touchLook=null, focusText='', noticeTimer;
   let xrCard=null, liveTitle='',liveSub='', app=null, oldCamera=null;
   const isXR=()=>renderer.xr.isPresenting;
@@ -65,10 +75,19 @@ async function start() {
     return true;
   }
   function updateXRCard() {
-    if(xrCard){camera.remove(xrCard);xrCard.material.map.dispose();xrCard.material.dispose();xrCard.geometry.dispose();xrCard=null;}
-    if(!isXR() || !liveTitle)return;
-    xrCard=makeLabel(liveTitle+'\n'+liveSub,{width:1.12,height:.16,background:'rgba(9,20,31,.78)',fontSize:32});
-    xrCard.position.set(0,-.39,-1.5);camera.add(xrCard);
+    if(!isXR() || !liveTitle){
+      if(xrCard){camera.remove(xrCard);xrCard.material.map.dispose();xrCard.material.dispose();xrCard.geometry.dispose();xrCard=null;}
+      return;
+    }
+    const text=liveTitle+'\n'+liveSub;
+    if(!xrCard){
+      xrCard=makeLabel(text,xrCardStyle);
+      xrCard.position.set(0,-.39,-1.5);camera.add(xrCard);
+      return;
+    }
+    const texture=xrCard.material.map;
+    paintLabel(texture.image,text,xrCardStyle);
+    texture.needsUpdate=true;
   }
   function setHUD(title,subtitle='') {
     if(liveTitle===title && liveSub===subtitle)return;
@@ -97,23 +116,34 @@ async function start() {
   }
   function controllerRay(device){
     const ray=device.userData.studioRay;
-    device.getWorldPosition(ray.origin);
-    ray.direction.set(0,0,-1).applyQuaternion(device.getWorldQuaternion(euler)).normalize();
+    device.updateWorldMatrix(true,false);
+    ray.origin.setFromMatrixPosition(device.matrixWorld);
+    ray.direction.set(0,0,-1).transformDirection(device.matrixWorld);
     return ray;
   }
+  function prepareTargets(){
+    // Only interaction surfaces need fresh transforms before the renderer's scene update.
+    surfaces.length=0;
+    for(const object of hits.keys()){
+      if(!visible(object))continue;
+      object.updateWorldMatrix(true,true);
+      surfaces.push(object);
+    }
+  }
   function lookup(ray){
-    if(!ray)return {object:null,point:null,distance:5};
-    caster.ray.copy(ray);scene.updateMatrixWorld();
-    const surfaces=[...hits.keys()].filter(visible);
-    for(const hit of caster.intersectObjects(surfaces,true)){
+    if(!ray)return noHit;
+    caster.ray.copy(ray);
+    intersections.length=0;
+    for(const hit of caster.intersectObjects(surfaces,true,intersections)){
       if(!visible(hit.object))continue;
       let object=hit.object;
       while(object && !hits.has(object))object=object.parent;
       if(object)return {object,point:hit.point,distance:hit.distance};
     }
-    return {object:null,point:null,distance:5};
+    return noHit;
   }
   function emit(type,source,ray){
+    if(ray)prepareTargets();
     const hit=lookup(ray);
     const evt={type,source,ray:ray?.clone() || null,...hit};
     if(type==='down')pressed.set(source,hit.object);
@@ -137,7 +167,10 @@ async function start() {
     if(e.button===2){rightDrag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);return;}
     if(e.button!==0)return;
     canvas.setPointerCapture(e.pointerId);
-    if(e.pointerType==='touch' && !lookup(desktopRay()).object){touchLook={id:e.pointerId,x:e.clientX,y:e.clientY};return;}
+    if(e.pointerType==='touch'){
+      prepareTargets();
+      if(!lookup(desktopRay()).object){touchLook={id:e.pointerId,x:e.clientX,y:e.clientY};return;}
+    }
     gesture={id:e.pointerId};emit('down','mouse',desktopRay());
   });
   canvas.addEventListener('pointermove',e=>{
@@ -168,7 +201,7 @@ async function start() {
     device.userData.studioRay=new THREE.Ray();
     const beam=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(0,0,-1)]),
       new THREE.LineBasicMaterial({color:0x91e9df,transparent:true,opacity:.76}));
-    beam.name='studio.pointer';device.add(beam);
+    beam.name='studio.pointer';device.userData.studioBeam=beam;device.add(beam);
     device.addEventListener('connected',e=>inputs.set(device,e.data));
     device.addEventListener('disconnected',()=>{if(inputs.has(device))emit('cancel',inputs.get(device),null);inputs.delete(device);if(recentDevice===device)recentDevice=null;});
     for(const [name,type] of [['selectstart','down'],['selectend','up']]){
@@ -212,18 +245,30 @@ async function start() {
     } catch(error){if(session)await session.end().catch(()=>{});announce('VR 세션을 열지 못했습니다. '+error.name);checkVR();}
   };
   let previous=null, elapsed=0;
-  renderer.setAnimationLoop(ms=>{
+  renderer.setAnimationLoop((ms,frame)=>{
+    sampleXR?.(ms,frame);
     const dt=previous===null?0:Math.min(.10,Math.max(0,(ms-previous)/1000));previous=ms;elapsed+=dt;
-    let ray,source;
+    let ray=null,source=null,hit=noHit;
     if(isXR()){
       for(const device of devices){
         if(!device.visible && pressed.has(inputs.get(device)))emit('cancel',inputs.get(device),null);
-        if(device.visible)device.children.find(c=>c.name==='studio.pointer').scale.z=Math.min(8,lookup(controllerRay(device)).distance);
       }
       const active=recentDevice?.visible?recentDevice:devices.find(d=>d.visible && inputs.get(d)?.handedness==='right') || devices.find(d=>d.visible);
-      ray=active?controllerRay(active):null;source=active?inputs.get(active):null;
-    }else {ray=desktopRay();source=pressed.has('keyboard')?'keyboard':'mouse';}
-    const hit=lookup(ray), label=hits.get(hit.object)?.label || '';
+      if(active){
+        prepareTargets();
+        for(const device of devices){
+          if(!device.visible)continue;
+          const currentRay=controllerRay(device), currentHit=lookup(currentRay);
+          device.userData.studioBeam.scale.z=Math.min(8,currentHit.distance);
+          if(device===active){ray=currentRay;source=inputs.get(device);hit=currentHit;}
+        }
+      }
+    }else {
+      ray=desktopRay();source=pressed.has('keyboard')?'keyboard':'mouse';
+      prepareTargets();
+      hit=lookup(ray);
+    }
+    const label=hits.get(hit.object)?.label || '';
     if(label!==focusText){focusText=label;byId('focus').textContent=label;canvas.style.cursor=label?'pointer':'default';}
     for(const fn of frameListeners)fn(dt,elapsed,{ray,source,object:hit.object,point:hit.point});
     renderer.render(scene,camera);

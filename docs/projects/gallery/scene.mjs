@@ -41,6 +41,7 @@ export function build(api) {
   const objects={}, floor=page.floor, study=page.study, desk=page.desk, tour=page.tour, end=page.end;
   desk.position.x=12;end.position.x=12;
   const browseBack='전시장으로';
+  const hitMaterial=new THREE.MeshBasicMaterial({visible:false});
   function action(type,arg){return ()=>{if(model.act(type,arg)) refresh(type);};}
   function button(parent,id,x,y,z,w,h,caption,fn,color=boards.floor){
     const p=placard(parent,x,y,z,w,h,{center:true,accent:'#a6bdb1'});p.write([caption],color);
@@ -55,8 +56,7 @@ export function build(api) {
     const panel=placard(floor,w.x,.71,-2.20,1.64,.43,{accent:w.color});
     panel.write([[w.accession+'   /   작품 열람',mint,.42],[w.name,pale,.74,700]]);
     panel.surface.name='gallery.open.'+w.id;api.interactive(panel.surface,action('study',w.id),w.name+' 열람');
-    const hit=mesh(floor,new THREE.BoxGeometry(1.84,1.70,.66),
-      new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,colorWrite:false}),w.x,1.70,-3.14);
+    const hit=mesh(floor,new THREE.BoxGeometry(1.84,1.70,.66),hitMaterial,w.x,1.70,-3.14);
     hit.name='gallery.object.'+w.id;api.interactive(hit,action('study',w.id),w.name+' 열람');
   }
   const title=text(floor,0,3.47,-5.45,4.15,.63,[
