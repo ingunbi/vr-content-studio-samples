@@ -72,7 +72,7 @@ export function createBench() {
         Math.hypot(x - dock.socket[0], y - dock.socket[1]) > RADIUS) {
       state.note = '중심을 벗어났습니다. 부품은 선반으로 돌아갑니다.'; return false;
     }
-    if (id !== p.id) { state.note = p.title+'는 '+p.mark+' 소켓에 맞습니다.'; return false; }
+    if (id !== p.id) { state.note = p.title+(p.id==='mirror'?'은 ':'는 ')+p.mark+' 소켓에 맞습니다.'; return false; }
     const e = angularError(state.parts[id].angle, p.key);
     if (e > ANGLE_LIMIT) { state.note = '키 방향 차이 '+Math.round(e)+'° · '+p.key+'°에 맞추세요.'; return false; }
     state.parts[id].mounted = true; state.parts[id].angle = p.key;

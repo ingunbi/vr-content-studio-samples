@@ -4,11 +4,17 @@
 
 문과 차단기를 확인하는 언리얼 점검실, 전시를 편집하는 달의 기록관, 관측기를 조립하는 궤도 정비소, 12초 공연을 만드는 소리극장, 물때를 읽고 배를 보내는 해협 우편선을 수록했습니다.
 
-[브라우저 작품실 열기](https://ingunbi.github.io/vr-content-studio-samples/) · [UE 5.9 Windows 실습 자료와 편집 프로젝트](https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.1.1)
+[브라우저 작품실 열기](https://ingunbi.github.io/vr-content-studio-samples/) · [UE 5.9 Windows 실습 자료와 편집 프로젝트](https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.1.2)
+
+[첫 실행 화면과 해결 방법](evidence/start) · [웹 VR 시작 안내](https://ingunbi.github.io/vr-content-studio-samples/start.html) · [PC VR 연결 확인 도구](launcher/LinkCheck)
+
+Windows에서는 릴리스의 **VR-Studio-Windows-x64-UE59.zip**을 모두 풀고 **VR작품실.exe**를 엽니다. 위쪽에서 키보드용 기본판·공조 표시등 또는 헤드셋용 **PC VR 연결 확인**을 고르세요. GitHub의 자동 생성 Source code ZIP에는 Windows 실행판과 UE 프로젝트가 들어 있지 않습니다.
+
+![Windows 통합 ZIP의 실행기](evidence/start/launcher.png)
 
 | 작품 | 첫 실습 | 자료 |
 |---|---|---|
-| VR 안전 점검실 | `1`, Enter, `2`, Enter로 두 대상을 확인하고 `3`, Enter로 초기화합니다. 확장판에서는 `4`가 공조 표시등을 가리킵니다. | [Windows 실행 파일과 UE 5.9 프로젝트](https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.1.1) |
+| VR 안전 점검실 | `1`, Enter, `2`, Enter로 두 대상을 확인하고 `3`, Enter로 초기화합니다. 확장판에서는 `4`가 공조 표시등을 가리킵니다. | [Windows 실행 파일과 UE 5.9 프로젝트](https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.1.2) |
 | 달의 기록관 | 작품의 면을 조사해 단서를 채록하고 전시 순서와 해설을 정합니다. | [전시장 입장](https://ingunbi.github.io/vr-content-studio-samples/?project=gallery) · [소스](docs/projects/gallery) |
 | 궤도 정비소 | 반사경·필터·센서를 조립하고 암전 보정 뒤 스펙트럼을 읽습니다. | [정비소 열기](https://ingunbi.github.io/vr-content-studio-samples/?project=repair) · [소스](docs/projects/repair) |
 | 비 오는 밤의 소리극장 | 비·종·막차의 세기와 위치를 바꾸고 3막 공연을 재생합니다. | [무대 열기](https://ingunbi.github.io/vr-content-studio-samples/?project=sound) · [기본 악보 WAV](https://ingunbi.github.io/vr-content-studio-samples/projects/sound/opening-score.wav) · [빗소리판 WAV](https://ingunbi.github.io/vr-content-studio-samples/projects/sound/curtain-of-rain.wav) · [소스](docs/projects/sound) |
@@ -18,11 +24,11 @@
 
 ## 이번 실습 자료에서 바뀐 점
 
-v1.1.1에서는 점검실 두 판의 렌더링 설정을 조정하고 웹 실습에서 반복되는 물체를 묶어 그립니다. 책에 실린 수치와 다르면 먼저 [버전별 측정 결과와 프레임 확인 방법](evidence/performance)을 확인하세요. [이전 v1.1.0 자료](https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.1.0)도 그대로 받을 수 있습니다.
+v1.1.2에서는 PC VR 연결 상태를 미리 확인하고, 웹에서 VR 입장 지원과 프레임 표시 옵션을 고를 수 있습니다. 점검실 확장판과 시선 측정실을 실행기에서 직접 엽니다. 정비소의 소켓 안내와 우편선의 간조 대기 횟수도 고쳤습니다. [프레임 확인 방법](evidence/performance) · [이전 v1.1.1 자료](https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.1.1)
 
 ## 내 컴퓨터에서 수정하기
 
-Windows에서 실행할 때는 `VR-Studio-Windows-x64-UE59.zip`을 통째로 풀고 `VR작품실.exe`를 엽니다. 기본 점검실은 `native/Windows/Desktop.cmd`, 세 대상 확장판은 `native/AirLamp/Windows/Desktop.cmd`에서도 실행할 수 있습니다. 실행기를 열어 둔 동안 로컬 웹 서버가 동작합니다. 압축을 푼 `web` 폴더가 저장소의 `docs`와 같은 역할을 합니다.
+기본 점검실은 `native/Windows/Desktop.cmd`, 세 대상 확장판은 `native/AirLamp/Windows/Desktop.cmd`에서도 실행할 수 있습니다. 실행기를 열어 둔 동안 로컬 웹 서버가 동작합니다. 압축을 푼 `web` 폴더가 저장소의 `docs`와 같은 역할을 합니다.
 
 브라우저 소스를 수정하려면 이 저장소를 내려받고 `docs` 폴더에서 아래 명령을 실행합니다. Python 3가 필요합니다. 브라우저에서 [로컬 작품실](http://127.0.0.1:8000/)을 열고, 소스를 바꾼 후 새로 고칩니다.
 
@@ -39,7 +45,7 @@ node projects/post/qa/check.mjs
 node projects/post/qa/read-journal.mjs "projects/post/qa/항해일지_14분.json"
 ```
 
-기본판은 `UE-Inspection-2-of-2-UE59.zip`, 공조 표시등 확장판은 `UE-Inspection-3-of-3-UE59.zip`입니다. 압축을 서로 다른 폴더에 풀고 Unreal Engine 5.9에서 `Inspection/Inspection.uproject`를 엽니다. 두 편집 ZIP은 통합 꾸러미의 `source`에도 들어 있습니다. Windows 실행판과 편집 프로젝트는 5.9.0에서 확인했습니다. [UE 5.9 릴리스](https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.1.1)
+기본판은 `UE-Inspection-2-of-2-UE59.zip`, 공조 표시등 확장판은 `UE-Inspection-3-of-3-UE59.zip`입니다. 압축을 서로 다른 폴더에 풀고 Unreal Engine 5.9에서 `Inspection/Inspection.uproject`를 엽니다. 두 편집 ZIP은 통합 꾸러미의 `source`에도 들어 있습니다. Windows 실행판과 편집 프로젝트는 5.9.0에서 확인했습니다. [UE 5.9 릴리스](https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.1.2)
 
 UE 5.8.4 자료를 안내하는 책을 쓰고 있다면 기존 배포본도 같은 주소에서 계속 받을 수 있습니다. [UE 5.8.4 릴리스](https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.0.0)
 
@@ -49,10 +55,10 @@ UE 5.9의 [점검실 결과](evidence/ue59/inspection)와 [표시등 확장 결�
 
 ## QR 이미지
 
-스캔하면 각각 이 저장소, 온라인 작품실, v1.1.1 다운로드 페이지가 열립니다.
+스캔하면 각각 이 저장소, 온라인 작품실, v1.1.2 다운로드 페이지가 열립니다.
 
 | 실습 소스 | 온라인 작품실 | Windows 다운로드 |
 |---|---|---|
-| [![실습 소스 QR](docs/qr/samples.png)](https://github.com/ingunbi/vr-content-studio-samples) | [![온라인 작품실 QR](docs/qr/studio.png)](https://ingunbi.github.io/vr-content-studio-samples/) | [![Windows 다운로드 QR](docs/qr/download.png)](https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.1.1) |
+| [![실습 소스 QR](docs/qr/samples.png)](https://github.com/ingunbi/vr-content-studio-samples) | [![온라인 작품실 QR](docs/qr/studio.png)](https://ingunbi.github.io/vr-content-studio-samples/) | [![Windows 다운로드 QR](docs/qr/download.png)](https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.1.2) |
 
 동봉한 Three.js 0.160.1의 배포 조건은 [MIT 라이선스 전문](docs/vendor/THREE-LICENSE.txt)에서 확인할 수 있습니다. Unreal Engine 및 Epic Games의 VR 템플릿에는 [Unreal Engine 라이선스](https://www.unrealengine.com/eula/unreal)가 적용됩니다.

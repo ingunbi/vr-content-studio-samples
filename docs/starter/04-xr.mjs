@@ -67,7 +67,7 @@ export function build(env) {
   }
   const vr=env.button('VR 연결 확인 중',async()=>{
     if(opening)return;
-    if(session){await session.end();return;}
+    if(session){try{await session.end();}catch{env.say('기기 메뉴에서 VR 세션을 종료하세요.');}return;}
     opening=true;vr.disabled=true;
     let next;
     try{
@@ -83,15 +83,18 @@ export function build(env) {
       vr.disabled=false;vr.textContent='VR 나가기';
     }catch(err){
       if(next)await next.end().catch(()=>{});
-      finish();env.say('세션을 열 수 없습니다. '+err.name);
-    }finally{opening=false;}
+      finish();env.say('VR 입장에 실패했습니다. 아래 웹 VR 시작 안내에서 연결 상태를 확인하세요. '+err.name);
+    }finally{opening=false;if(!session)support();}
   });
+  let checkId=0;
   async function support(){
+    if(opening||session)return;
+    const current=++checkId;
     try {
       const ok=!!navigator.xr && await navigator.xr.isSessionSupported('immersive-vr');
-      if(session)return;
+      if(session||opening||current!==checkId)return;
       vr.disabled=!ok;vr.textContent=ok?'VR 입장':'VR 기기 필요';
-    }catch{if(!session){vr.disabled=true;vr.textContent='VR 연결 확인';}}
+    }catch{if(!session&&!opening&&current===checkId){vr.disabled=true;vr.textContent='VR 연결 확인';}}
   }
   function finish(){
     session=null;app.gate.clear();

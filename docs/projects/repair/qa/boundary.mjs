@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
 import {PARTS, RADIUS, ANGLE_LIMIT, angularError, createBench, sample, SCAN_TIME} from '../model.mjs';
 const results=[];
+for(const [id,expected] of [['mirror','반사경은 A'],['filter','필터는 B'],['sensor','센서는 C']]){
+  const s=createBench(), wrong=PARTS.find(p=>p.id!==id);
+  s.select(id);
+  assert.equal(s.fit(wrong.id,...wrong.socket),false);
+  assert.equal(s.read().note,expected+' 소켓에 맞습니다.');
+  assert.equal(s.read().parts[id].mounted,false);
+}
 function check(name,fn){fn();results.push(name);}
 function aligned(id){
   const bench=createBench(),part=PARTS.find(p=>p.id===id);

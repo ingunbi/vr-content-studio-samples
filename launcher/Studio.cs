@@ -59,7 +59,7 @@ sealed class LocalStudio : IDisposable {
                 string[] first=lines[0].Split(' ');
                 if(first.Length!=3 || (first[0]!="GET" && first[0]!="HEAD") || !first[1].StartsWith("/")){Headers(stream,"400 Bad Request","text/plain",0);return;}
                 string rel=Uri.UnescapeDataString(first[1].Split('?')[0]).TrimStart('/');
-                if(rel.Length==0)rel="index.html";
+                if(rel.Length==0 || rel.EndsWith("/"))rel+="index.html";
                 string file=Path.GetFullPath(Path.Combine(root,rel.Replace('/',Path.DirectorySeparatorChar)));
                 string mime=Mime(Path.GetExtension(file));
                 if(!file.StartsWith(root,StringComparison.OrdinalIgnoreCase) || mime==null || !File.Exists(file)){Headers(stream,"404 Not Found","text/plain",0);return;}
@@ -73,7 +73,11 @@ sealed class LocalStudio : IDisposable {
 static class Studio {
     static readonly string Folder=AppDomain.CurrentDomain.BaseDirectory;
     static void Open(string target,string args=""){
-        try{Process.Start(new ProcessStartInfo(target,args){UseShellExecute=true,WorkingDirectory=Folder});}
+        try{
+            bool local=Path.IsPathRooted(target);
+            if(local && !File.Exists(target)){MessageBox.Show("실행 파일이 없습니다. 통합 ZIP을 한 폴더에 모두 풀고 다시 여세요.","VR 작품실");return;}
+            Process.Start(new ProcessStartInfo(target,args){UseShellExecute=true,WorkingDirectory=local?Path.GetDirectoryName(target):Folder});
+        }
         catch(Exception ex){MessageBox.Show(ex.Message,"작품을 열 수 없습니다");}
     }
     [STAThread] static void Main(string[] args){
@@ -82,17 +86,54 @@ static class Studio {
             using(LocalStudio server=new LocalStudio(Path.Combine(Folder,"web"))){
                 if(Array.IndexOf(args,"--serve")>=0){Console.WriteLine(server.Address);Console.Out.Flush();Console.ReadLine();return;}
                 using(Form window=new Form()){
-                    window.Text="VR 가상현실 콘텐츠 제작";window.ClientSize=new Size(700,592);
-                    window.BackColor=Color.FromArgb(20,32,41);window.ForeColor=Color.White;
-                    window.Font=new Font("Malgun Gothic",10);window.StartPosition=FormStartPosition.CenterScreen;window.FormBorderStyle=FormBorderStyle.FixedSingle;window.MaximizeBox=false;
-                    Label heading=new Label{Text="어떤 작품을 열까요?",AutoSize=true,Location=new Point(28,22),Font=new Font("Malgun Gothic",23,FontStyle.Bold)};window.Controls.Add(heading);
-                    string[,] works={{"VR 안전 점검실","문과 차단기 확인   ·   Unreal Engine","inspection"},{"달의 기록관","공간 전시와 큐레이션   ·   브라우저","gallery"},{"궤도 정비소","관측 장비 조립과 광학 시험   ·   브라우저","repair"},{"비 오는 밤의 소리극장","공간음향 믹싱과 공연   ·   브라우저","sound"},{"해협 우편선","물때에 맞춘 섬과 섬 사이의 항해   ·   브라우저","post"}};
+                    window.Text="VR 작품실";
+                    window.AutoScaleMode=AutoScaleMode.None;
+                    window.ClientSize=new Size(744,514);
+                    window.BackColor=Color.FromArgb(247,248,247);
+                    window.ForeColor=Color.FromArgb(19,37,49);
+                    window.Font=new Font("Malgun Gothic",11);
+                    window.StartPosition=FormStartPosition.CenterScreen;
+                    window.FormBorderStyle=FormBorderStyle.FixedSingle;
+                    window.MaximizeBox=false;
+                    window.Controls.Add(new Label{Text="VR 안전 점검실",Font=new Font("Malgun Gothic",18,FontStyle.Bold),AutoSize=true,Location=new Point(22,17)});
+                    window.Controls.Add(new Label{Text="Windows    /    UE 5.9",AutoSize=true,Location=new Point(540,28)});
+                    string[,] works={
+                        {"기본판  2/2","키보드","inspection"},
+                        {"공조 표시등  3/3","키보드","airlamp"},
+                        {"PC VR 연결 확인","헤드셋","link"},
+                        {"시선 측정실","1~4단계","starter"},
+                        {"달의 기록관","전시·채록","gallery"},
+                        {"궤도 정비소","광학 장비 조립","repair"},
+                        {"비 오는 밤의 소리극장","공간음향 공연","sound"},
+                        {"해협 우편선","물때와 항해","post"},
+                        {"웹 VR 시작 안내","입장·프레임 확인","guide"}
+                    };
                     for(int i=0;i<works.GetLength(0);++i){
-                        string id=works[i,2];Button b=new Button{Text=works[i,0]+"     "+works[i,1],TextAlign=ContentAlignment.MiddleLeft,Location=new Point(28,85+i*85),Size=new Size(644,69),FlatStyle=FlatStyle.Flat,BackColor=Color.FromArgb(34,54,65),ForeColor=Color.White,Padding=new Padding(16,0,0,0)};
-                        b.Click+=(s,e)=>{if(id=="inspection")Open(Path.Combine(Folder,@"native\Windows\Inspection.exe"),"-DesktopInspection -nohmd -Windowed -ResX=1280 -ResY=800");else Open(server.Address+"?project="+id);};
+                        string id=works[i,2];
+                        bool pc=i<3;
+                        int y=pc ? 67 : (i<6 ? 256 : 354);
+                        Button b=new Button {Text=works[i,0]+"\n"+works[i,1],Location=new Point(24+(i%3)*235,y),
+                            Size=new Size(225,86),FlatStyle=FlatStyle.Flat,Font=new Font("Malgun Gothic",11,FontStyle.Bold),
+                            BackColor=pc?Color.FromArgb(29,58,70):Color.White,
+                            ForeColor=pc?Color.White:window.ForeColor};
+                        b.FlatAppearance.BorderColor=pc?b.BackColor:Color.FromArgb(132,151,157);
+                        b.FlatAppearance.MouseOverBackColor=pc?Color.FromArgb(35,81,88):Color.FromArgb(224,241,239);
+                        b.Click+=(sender,e)=>{
+                            if(id=="link"){Open(Path.Combine(Folder,"VR연결확인.exe"));return;}
+                            if(id=="inspection" || id=="airlamp"){
+                                if(Process.GetProcessesByName("Inspection").Length!=0){
+                                    MessageBox.Show("열려 있는 점검실 창을 닫고 다시 실행하세요.","VR 안전 점검실");return;
+                                }
+                                string path=id=="airlamp"?@"native\AirLamp\Windows\Inspection.exe":@"native\Windows\Inspection.exe";
+                                Open(Path.Combine(Folder,path),"-DesktopInspection -nohmd -Windowed -ResX=1280 -ResY=800");return;
+                            }
+                            Open(server.Address+(id=="starter"?"starter/?step=1":id=="guide"?"start.html":"?project="+id));
+                        };
                         window.Controls.Add(b);
                     }
-                    Label footer=new Label{Text="브라우저 작품을 사용하는 동안 이 창을 열어 두세요.",AutoSize=true,Location=new Point(29,525)};window.Controls.Add(footer);
+                    window.Controls.Add(new Label{Text="키보드로 실습할 때는 숫자로 겨누고 Enter로 확인하세요.",AutoSize=true,Location=new Point(23,163)});
+                    window.Controls.Add(new Label{Text="브라우저 작품실",Font=new Font("Malgun Gothic",18,FontStyle.Bold),AutoSize=true,Location=new Point(22,205)});
+                    window.Controls.Add(new Label{Text="웹 작품을 사용하는 동안 이 창을 열어 두세요. 헤드셋에서는 웹 VR 시작 안내를 참고하세요.",AutoSize=true,Location=new Point(23,460)});
                     Application.Run(window);
                 }
             }

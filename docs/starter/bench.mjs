@@ -4,6 +4,12 @@ const params = new URLSearchParams(location.search);
 const index = Number(params.get('step') || 1) - 1;
 const stages = ['./01-room.mjs','./02-ray.mjs','./03-press.mjs','./04-xr.mjs'];
 const current = Number.isInteger(index) && stages[index] ? index : 0;
+for (const link of document.querySelectorAll('nav a')) {
+  const url = new URL(link.href);
+  if (params.get('fps')==='1') url.searchParams.set('fps','1');
+  if (params.get('quality')==='light') url.searchParams.set('quality','light');
+  link.href=url.href;
+}
 document.querySelectorAll('nav a')[current].setAttribute('aria-current', 'step');
 const viewport = document.querySelector('#view');
 const readout = document.querySelector('#readout');

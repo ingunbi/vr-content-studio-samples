@@ -14,7 +14,10 @@ export function tide(minute){return minute%8<4?'high':'low';}
 export function passage(from,to,minute){
   const edge=lanes.find(([a,b])=>a===from&&b===to||a===to&&b===from);
   if(!edge)return {ok:false,reason:'지도에서 선으로 이어진 이웃 지점을 고르세요.'};
-  if(edge[3]==='shoal' && tide(minute)!=='high')return {ok:false,reason:'간조입니다. 흰 부표로 돌아가거나 한 분 기다리세요.'};
+  if(edge[3]==='shoal' && tide(minute)!=='high'){
+    const waits=8-minute%8;
+    return {ok:false,reason:'예정 '+minute+'분은 간조입니다. ‘1분 대기’를 '+waits+'번 누른 뒤 '+ports[to].name+' 표식을 다시 선택하세요.'};
+  }
   return {ok:true,duration:edge[2]};
 }
 export function createRoute(){

@@ -9,7 +9,9 @@ if (Object.hasOwn(works, project)) {
   byId('player').hidden = false;
   byId('name').textContent = works[project];
   start().catch(error => {
-    byId('notice').textContent = '작품을 열 수 없습니다. WebGL을 사용할 수 있는 브라우저에서 새로 고쳐 주세요. ' + error.message;
+    const missing=error instanceof TypeError && /import|module|fetch/i.test(error.message);
+    byId('notice').textContent = (missing ? '작품 파일을 읽지 못했습니다. 네트워크 탭에서 실패한 모듈의 경로를 확인하세요. ' :
+      '작품을 열 수 없습니다. 브라우저의 WebGL 지원을 확인하세요. ') + error.message;
     console.error(error);
   });
 } else {
@@ -227,22 +229,46 @@ async function start() {
     if(params.has('route'))app.loadRoute(params.get('route'));
   }
   const vr=byId('enterVR');
+  let checking=0, opening=false;
   async function checkVR(){
-    try {const yes=!!navigator.xr && await navigator.xr.isSessionSupported('immersive-vr');vr.disabled=!yes;vr.textContent=yes?'VR 입장':'VR 기기 필요';}
-    catch {vr.disabled=true;vr.textContent='VR 연결 확인';}
+    if(opening || isXR())return;
+    const id=++checking;
+    try {
+      const yes=!!navigator.xr && await navigator.xr.isSessionSupported('immersive-vr');
+      if(id!==checking || opening || isXR())return;
+      vr.disabled=!yes;vr.textContent=yes?'VR 입장':'VR 기기 필요';
+      vr.title=yes?'':'조작에서 웹 VR 시작 안내를 열어 보세요.';
+    } catch {
+      if(id!==checking || opening || isXR())return;
+      vr.disabled=true;vr.textContent='VR 연결 확인';
+    }
   }
   checkVR();navigator.xr?.addEventListener('devicechange',checkVR);
   vr.onclick=async()=>{
+    if(opening)return;
+    if(isXR()){
+      try{await renderer.xr.getSession().end();}catch{announce('기기 메뉴에서 VR 세션을 종료하세요.');}
+      return;
+    }
+    opening=true;vr.disabled=true;++checking;
     let session;
+    function closeXR(){
+      cancel();
+      if(oldCamera){camera.position.copy(oldCamera.pos);camera.rotation.copy(oldCamera.rot);oldCamera=null;}
+      updateXRCard();size();checkVR();
+    }
     try{
-      if(isXR()){await renderer.xr.getSession().end();return;}
-      vr.disabled=true;session=await navigator.xr.requestSession('immersive-vr',{requiredFeatures:['local-floor']});
+      session=await navigator.xr.requestSession('immersive-vr',{requiredFeatures:['local-floor']});
       oldCamera={pos:camera.position.clone(),rot:camera.rotation.clone()};
-      cancel();await renderer.xr.setSession(session);vr.disabled=false;vr.textContent='VR 나가기';updateXRCard();
+      cancel();await renderer.xr.setSession(session);
       session.addEventListener('visibilitychange',()=>{if(session.visibilityState!=='visible')cancel();});
-      session.addEventListener('end',()=>{cancel();if(oldCamera){camera.position.copy(oldCamera.pos);camera.rotation.copy(oldCamera.rot);}
-        updateXRCard();size();checkVR();},{once:true});
-    } catch(error){if(session)await session.end().catch(()=>{});announce('VR 세션을 열지 못했습니다. '+error.name);checkVR();}
+      session.addEventListener('end',closeXR,{once:true});
+      vr.disabled=false;vr.textContent='VR 나가기';updateXRCard();
+    } catch(error){
+      if(session)await session.end().catch(()=>{});
+      closeXR();
+      announce((error.name==='NotAllowedError'?'VR 입장 권한을 확인하세요. ':'헤드셋에서 공개 HTTPS 작품실을 열고 다시 시도하세요. ')+error.name);
+    } finally {opening=false;if(!isXR())checkVR();}
   };
   let previous=null, elapsed=0;
   renderer.setAnimationLoop((ms,frame)=>{

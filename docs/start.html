@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>웹 VR 시작 안내 · VR 작품실</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:960px;padding:clamp(14px,4vw,42px);font:17px/1.62 "Malgun Gothic",system-ui,sans-serif;background:#f6f8f7;color:#142b33;word-break:keep-all}
+a{color:#134e56;text-underline-offset:.2em;font-weight:bold}h1{font-size:clamp(26px,5vw,36px);margin:12px 0 16px;letter-spacing:-.04em}h2{font-size:22px;line-height:1.4;margin:1.4em 0 .45em}p{margin:.4em 0 1em}
+header,article,section div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+section{background:white;border:1px solid #afc0bd;border-left:6px solid #22585d;padding:20px 23px}
+section strong{font-size:21px}section p{margin:.6em 0 0}article{border-top:1px solid #c4cecb;padding:13px 0}article>div{display:flex;gap:8px;flex-wrap:wrap}
+button,article a{cursor:pointer;background:#fff;border:1px solid #557577;padding:7px 14px;font:inherit;font-weight:bold;font-size:16px;color:#163a40;text-decoration:none;border-radius:5px}
+article a:first-child,button{background:#173e45;color:#fff}article a:hover,button:hover{background:#23585c;color:#fff}button:disabled{opacity:.65}small{color:#385157}footer{margin-top:28px;padding-top:15px;border-top:2px solid #34585b}
+</style></head><body>
+<header><a id="home" href="./">← VR 작품실</a><small>김인권 · 아이스큐브랩</small></header>
+<h1>웹 VR 시작 안내</h1>
+<section aria-live="polite"><div><strong id="status">이 브라우저에서 확인 중</strong><button type="button" id="retry">다시 확인</button></div><p id="action"></p></section>
+<h2>첫 장면 열기</h2>
+<p>작품에서 ‘VR 입장’을 누르면 오른쪽 위에 프레임 속도가 표시됩니다. 기본은 100%, 경량은 85% 크기를 요청합니다. 새 링크를 열면 실습이 처음부터 시작됩니다.</p>
+<main id="works"></main>
+<p>숫자는 웹 앱이 초당 받은 XR 프레임 콜백 수입니다. VR에서 나오면 1초 단위로 측정한 구간의 평균이 보입니다. 실제 표시 누락과 재투영은 기기에서 따로 확인하세요.</p>
+<footer><b>Windows에서 점검실을 열려면</b><p><a href="https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.1.2">통합 ZIP</a>을 모두 풀고 VR작품실.exe를 여세요. 키보드는 기본판 또는 공조 표시등을 누릅니다. 헤드셋은 PC VR 연결 확인에서 시작합니다.</p></footer>
+<script>
+const $=id=>document.getElementById(id);
+const publicHome='https://ingunbi.github.io/vr-content-studio-samples/';
+const folder=location.protocol==='file:'? publicHome : new URL('./',location.href).href;
+$('home').href=folder;
+for(const [title,slug] of [['시선 측정실 4단계','starter/?step=4'],['달의 기록관','?project=gallery'],['궤도 정비소','?project=repair'],['비 오는 밤의 소리극장','?project=sound'],['해협 우편선','?project=post']]){
+  const row=document.createElement('article'), label=document.createElement('b'), controls=document.createElement('div');
+  label.textContent=title;
+  for(const light of [false,true]){
+    const a=document.createElement('a');
+    a.textContent=light?'경량 85%':'기본 100%';
+    a.href=folder+slug+'&fps=1'+(light?'&quality=light':'');
+    a.setAttribute('aria-label',title+' '+a.textContent);
+    controls.append(a);
+  }
+  row.append(label,controls);$('works').append(row);
+}
+function show(state,instruction){
+  $('status').textContent=state;
+  $('action').textContent=instruction;
+  if(!location.href.startsWith(publicHome)){
+    const a=document.createElement('a');a.href=publicHome+'start.html';a.textContent='공개 HTTPS 안내 열기';
+    $('action').append(' ',a);
+  }
+}
+async function check(){
+  $('retry').disabled=true;
+  try{
+    if(location.protocol==='file:')show('HTML 파일을 직접 열었습니다','아래 링크는 공개 작품실로 연결됩니다. PC에서 내려받은 파일을 쓰려면 VR작품실.exe를 여세요.');
+    else if(!window.isSecureContext)show('HTTPS 주소가 필요합니다','헤드셋 브라우저에서 7쪽 가운데 QR의 공개 작품실을 여세요.');
+    else if(!navigator.xr || !await navigator.xr.isSessionSupported('immersive-vr'))
+      show('VR 기기 필요','마우스로 실습할 수 있습니다. 헤드셋에서는 기기 브라우저로 7쪽 가운데 QR의 작품실을 열고 다시 확인하세요.');
+    else show('VR 입장 지원','아래에서 작품을 고르고 ‘VR 입장’을 누르세요. 실제 입장에는 브라우저의 권한과 바닥 기준 공간이 필요합니다.');
+  }catch{show('VR 연결 확인','기기 브라우저의 권한과 연결 상태를 살핀 뒤 다시 확인하세요.');}
+  finally{$('retry').disabled=false;}
+}
+$('retry').onclick=check;navigator.xr?.addEventListener('devicechange',check);check();
+</script></body></html>
