@@ -1,5 +1,5 @@
 {
-  "browser": "158.0.8127.88",
+  "browser": "159.0.8154.59",
   "input": "mouse pointer; rendered WebGL",
   "states": [
     {
@@ -59,7 +59,7 @@
         "leg": null,
         "delivered": [],
         "log": [],
-        "message": "간조입니다. 흰 부표로 돌아가거나 한 분 기다리세요."
+        "message": "예정 6분은 간조입니다. ‘1분 대기’를 2번 누른 뒤 종탑섬 표식을 다시 선택하세요."
       }
     },
     {
@@ -154,7 +154,7 @@
           "to": "buoy",
           "wait": false,
           "duration": 2,
-          "elapsed": 0.08329999999999975
+          "elapsed": 0.10000000000000002
         },
         "delivered": [],
         "log": [],

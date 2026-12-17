@@ -2,7 +2,7 @@
 
 ## 실행 파일 고르기
 
-[Windows 통합 ZIP](https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.1.3)을 모두 풀고 `VR작품실.exe`를 엽니다. 두 점검실 모두 DirectX 11로 시작합니다. 점검실을 실행하는 데는 UE 에디터가 필요 없습니다. 블루프린트를 편집하려면 `source` 안의 프로젝트를 다른 폴더에 하나씩 풀고 UE 5.9에서 엽니다.
+[Windows 통합 ZIP](https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.1.4)을 모두 풀고 `VR작품실.exe`를 엽니다. 두 점검실 모두 DirectX 11로 시작합니다. 점검실을 실행하는 데는 UE 에디터가 필요 없습니다. 블루프린트를 편집하려면 `source` 안의 프로젝트를 다른 폴더에 하나씩 풀고 UE 5.9에서 엽니다.
 
 ![실제 Windows 실행기. 위쪽은 점검실, 아래쪽은 웹 실습입니다.](launcher.png)
 
@@ -27,6 +27,8 @@ Enter를 눌러 1/3을 확인합니다. 1과 Enter로 문, 2와 Enter로 차단�
 ## 브라우저에서 시작하기
 
 [웹 VR 시작 안내](https://ingunbi.github.io/vr-content-studio-samples/start.html)에서 작품과 기본 또는 경량 설정을 고릅니다. PC에서 `VR 기기 필요`가 표시돼도 마우스로 연습할 수 있습니다. Quest 브라우저에서는 7쪽 가운데 QR의 공개 주소를 여세요. PC의 127.0.0.1은 헤드셋에서 접속할 주소로 쓸 수 없습니다.
+
+QR을 읽기 어렵다면 PC나 휴대전화에서 [Quest로 보내기](https://ingunbi.github.io/vr-content-studio-samples/start.html#quest)를 엽니다. 작품을 고르고 헤드셋과 같은 Meta 계정으로 로그인하세요. 내 기기에서 ‘열기’를 누르면 헤드셋에서 작품을 열 수 있습니다. 마지막 ‘VR 입장’은 헤드셋 브라우저에서 누릅니다.
 
 ![웹 VR 시작 안내의 PC 브라우저 화면](web.png)
 

@@ -1,4 +1,4 @@
-# 실습별 실행과 프레임 확인 · v1.1.3
+# 실습별 실행과 프레임 확인 · v1.1.4
 
 [Quest 3 실측표와 프레임별 시간](quest3/README.md)에서 기본 설정을 고른 이유를 확인할 수 있습니다.
 
@@ -36,6 +36,8 @@
 | 해협 우편선 | [기본](https://ingunbi.github.io/vr-content-studio-samples/?project=post&fps=1) | [경량](https://ingunbi.github.io/vr-content-studio-samples/?project=post&fps=1&quality=light) |
 
 표의 링크는 공개 작품실을 엽니다. 로컬 실행기의 127.0.0.1 주소는 해당 PC에서만 열립니다.
+
+[Quest 3에서 네 웹 작품을 실행한 결과](quest3-web/README.md)에는 착용자의 관찰과 새 버전에서 다시 확인할 동작을 구분했습니다.
 
 ## 이전 버전의 PC 모의 시험과 웹 측정
 

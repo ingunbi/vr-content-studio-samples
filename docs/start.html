@@ -9,6 +9,7 @@ section{background:white;border:1px solid #afc0bd;border-left:6px solid #22585d;
 section strong{font-size:21px}section p{margin:.6em 0 0}article{border-top:1px solid #c4cecb;padding:13px 0}article>div{display:flex;gap:8px;flex-wrap:wrap}
 button,article a{cursor:pointer;background:#fff;border:1px solid #557577;padding:7px 14px;font:inherit;font-weight:bold;font-size:16px;color:#163a40;text-decoration:none;border-radius:5px}
 article a:first-child,button{background:#173e45;color:#fff}article a:hover,button:hover{background:#23585c;color:#fff}button:disabled{opacity:.65}small{color:#385157}footer{margin-top:28px;padding-top:15px;border-top:2px solid #34585b}
+#quest{margin:14px 0 20px;padding:12px 16px;background:#e2eeea}summary{cursor:pointer;font-weight:700}#send{display:flex;gap:12px 20px;flex-wrap:wrap}#quest p{margin-top:10px}article small{display:block;font-size:14px;line-height:1.5;margin-top:3px;max-width:410px}
 </style></head><body>
 <header><a id="home" href="./">← VR 작품실</a><small>김인권 · 아이스큐브랩</small></header>
 <h1>웹 VR 시작 안내</h1>
@@ -16,8 +17,10 @@ article a:first-child,button{background:#173e45;color:#fff}article a:hover,butto
 <h2>첫 장면 열기</h2>
 <p>작품에서 ‘VR 입장’을 누르면 오른쪽 위에 프레임 속도가 표시됩니다. 기본은 100%, 경량은 85% 크기를 요청합니다. 새 링크를 열면 실습이 처음부터 시작됩니다.</p>
 <main id="works"></main>
+<details id="quest"><summary>PC나 휴대전화에서 Quest로 보내기</summary>
+<p>아래에서 작품을 골라 헤드셋과 같은 Meta 계정으로 로그인하세요. 내 기기에서 ‘열기’를 누른 뒤 헤드셋의 브라우저에서 ‘VR 입장’을 누릅니다. 기본 화질로 공개 작품을 열고 FPS를 표시합니다.</p><div id="send"></div></details>
 <p>숫자는 웹 앱이 초당 받은 XR 프레임 콜백 수입니다. VR에서 나오면 1초 단위로 측정한 구간의 평균이 보입니다. 실제 표시 누락과 재투영은 기기에서 따로 확인하세요.</p>
-<footer><b>Windows에서 점검실을 열려면</b><p><a href="https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.1.3">통합 ZIP</a>을 모두 풀고 VR작품실.exe를 여세요. 키보드는 기본판 또는 공조 표시등을 누릅니다. 헤드셋은 PC VR 연결 확인에서 시작합니다.</p></footer>
+<footer><b>Windows에서 점검실을 열려면</b><p><a href="https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.1.4">통합 ZIP</a>을 모두 풀고 VR작품실.exe를 여세요. 키보드는 기본판 또는 공조 표시등을 누릅니다. 헤드셋은 PC VR 연결 확인에서 시작합니다.</p></footer>
 <script>
 const $=id=>document.getElementById(id);
 const publicHome='https://ingunbi.github.io/vr-content-studio-samples/';
@@ -26,6 +29,11 @@ $('home').href=folder;
 for(const [title,slug] of [['시선 측정실 4단계','starter/?step=4'],['달의 기록관','?project=gallery'],['궤도 정비소','?project=repair'],['비 오는 밤의 소리극장','?project=sound'],['해협 우편선','?project=post']]){
   const row=document.createElement('article'), label=document.createElement('b'), controls=document.createElement('div');
   label.textContent=title;
+  const intro={'?project=sound':'열차는 왼쪽에서 오른쪽으로 갑니다. 막차 소리도 그럴까요?', '?project=post':'편지 두 통을 배달하고 12분 안에 본항으로 돌아오세요.'}[slug];
+  if(intro){const brief=document.createElement('small');brief.textContent=intro;label.append(brief);}
+  const send=document.createElement('a');
+  send.href='https://www.oculus.com/open_url/?url='+encodeURIComponent(publicHome+slug+'&fps=1');
+  send.textContent=title;send.target='_blank';send.rel='noopener noreferrer';$('send').append(send);
   for(const light of [false,true]){
     const a=document.createElement('a');
     a.textContent=light?'경량 85%':'기본 100%';
@@ -43,6 +51,7 @@ function show(state,instruction){
     $('action').append(' ',a);
   }
 }
+if(location.hash==='#quest')$('quest').open=true;
 async function check(){
   $('retry').disabled=true;
   try{

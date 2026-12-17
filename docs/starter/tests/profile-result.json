@@ -1147,7 +1147,7 @@
       "base": [
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1156,7 +1156,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1165,7 +1165,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1174,7 +1174,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1183,7 +1183,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1192,7 +1192,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1201,7 +1201,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1210,7 +1210,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1221,7 +1221,7 @@
       "reducedDPR": [
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1230,7 +1230,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1239,7 +1239,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1248,7 +1248,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1257,7 +1257,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1266,7 +1266,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1275,7 +1275,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1284,7 +1284,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1295,7 +1295,7 @@
       "hiddenPanels": [
         {
           "calls": 42,
-          "triangles": 9482,
+          "triangles": 10082,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1304,7 +1304,7 @@
         },
         {
           "calls": 42,
-          "triangles": 9482,
+          "triangles": 10082,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1313,7 +1313,7 @@
         },
         {
           "calls": 42,
-          "triangles": 9482,
+          "triangles": 10082,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1322,7 +1322,7 @@
         },
         {
           "calls": 42,
-          "triangles": 9482,
+          "triangles": 10082,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1331,7 +1331,7 @@
         },
         {
           "calls": 42,
-          "triangles": 9482,
+          "triangles": 10082,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1340,7 +1340,7 @@
         },
         {
           "calls": 42,
-          "triangles": 9482,
+          "triangles": 10082,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1349,7 +1349,7 @@
         },
         {
           "calls": 42,
-          "triangles": 9482,
+          "triangles": 10082,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1358,7 +1358,7 @@
         },
         {
           "calls": 42,
-          "triangles": 9482,
+          "triangles": 10082,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1370,7 +1370,7 @@
       "restored": [
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1379,7 +1379,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1388,7 +1388,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1397,7 +1397,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1406,7 +1406,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1415,7 +1415,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1424,7 +1424,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1433,7 +1433,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1444,7 +1444,7 @@
       "narrowFOV": [
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1453,7 +1453,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1462,7 +1462,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1471,7 +1471,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1480,7 +1480,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1489,7 +1489,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1498,7 +1498,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,
@@ -1507,7 +1507,7 @@
         },
         {
           "calls": 64,
-          "triangles": 9526,
+          "triangles": 10126,
           "lines": 7,
           "textures": 11,
           "geometries": 53,

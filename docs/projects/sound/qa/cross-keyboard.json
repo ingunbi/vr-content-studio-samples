@@ -1,5 +1,5 @@
 {
-  "browser": "158.0.8127.88",
+  "browser": "159.0.8154.59",
   "viewport": [
     1440,
     900
@@ -33,11 +33,11 @@
     "observation by human participants"
   ],
   "web_sha256": {
-    "studio.mjs": "c066f8ec1b217c100eebd9889917f76c579c6c440136cd83d879c6bf5e356309",
-    "projects/repair/scene.mjs": "8cc77a304407fb1a0920ca3102d8f2e93912d2a77b704b3c9383218ea08950b0",
-    "projects/repair/model.mjs": "fc5478a3060f4f72dd13cb0453898569813222515039a13294f92c645902f683",
-    "projects/sound/scene.mjs": "d626ab12c49fd07a64ab72f4a6d4d2108e0923275fce45f2c8e94afa8941135a",
-    "projects/gallery/scene.mjs": "d23c2b248343916d709d03f56d7b97d3bde173a494f3b825596673e62cdba7f7",
+    "studio.mjs": "1b39a37819dffb08f6eb5b0efd619b7496665f9a07c1c581b15462751c1d667f",
+    "projects/repair/scene.mjs": "efb63ca9aab27773646f3669e56a477b1741e0f9b899dd6ecfb9defae73b364f",
+    "projects/repair/model.mjs": "9790d4bec7ffccf968c839ca2684916925d265efdc8743e6523e6fc926edde2d",
+    "projects/sound/scene.mjs": "43583c38adb74cad944e924d6788628aae896ce3858d2953811124b64cd9f181",
+    "projects/gallery/scene.mjs": "620f0ca85c139e2bc930d57a41af5885bcb4ccf4bd366784826543bf59afe2b4",
     "projects/post/chart.html": "7397db8c2ad1012d5a92395d64045867fc7af31345c715c8058dc102cc5a2759",
     "projects/post/chart.mjs": "17297a5abea66b6ad85cbb4acc4e8d5ef6e01dbdb590c00d15f1934c485c3644"
   },

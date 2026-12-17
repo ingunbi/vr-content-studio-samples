@@ -1,5 +1,5 @@
 {
-  "browser": "158.0.8127.88",
+  "browser": "159.0.8154.59",
   "checks": [
     "opening score",
     "edit one cell and leave neighbours",
@@ -19,8 +19,8 @@
   "audio": {
     "whole": {
       "rms": [
-        0.03502297213386605,
-        0.027607062842853598
+        0.03502297213465764,
+        0.027607062842304676
       ],
       "windows": [
         [
@@ -28,8 +28,8 @@
           0.017575761710139942
         ],
         [
-          0.03047499282521459,
-          0.028941108365082912
+          0.030474992827943557,
+          0.028941108363511645
         ],
         [
           0.04748044643234562,
@@ -105,8 +105,8 @@
     }
   },
   "comparison": {
-    "first_8s_max_lsb": 0,
-    "first_8s_changed_samples": 0,
+    "first_8s_max_lsb": 1,
+    "first_8s_changed_samples": 3,
     "last_4s_max_lsb": 5653,
     "last_4s_changed_samples": 255892
   },

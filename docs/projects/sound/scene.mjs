@@ -1,5 +1,5 @@
 import * as THREE from '../../vendor/three.module.js';
-import { CUES, STEMS, SIDES, LEVELS, CUE_SECONDS, X, Y, Z, openingScore, planScore } from './score.mjs';
+import { CUES, STEMS, SIDES, CUE_SECONDS, X, Y, Z, openingScore, planScore, trainChallenge, trainHint } from './score.mjs';
 import { makeBuffer, poseListener, schedule } from './audio.mjs';
 import { batchStaticMeshes } from '../static-meshes.mjs';
 
@@ -103,17 +103,36 @@ export function build(api) {
     }
   }
   batchStaticMeshes(train);
-  const marque = canvasPanel(group,0,3.05,-3.75,3.75,.67,1000,180);
-  let lastTitle, lastSubtitle;
-  function stationSign(title,sub) {
-    if(title===lastTitle && sub===lastSubtitle)return;
-    lastTitle=title;lastSubtitle=sub;
-    const c=marque.ctx;c.fillStyle='#132b3b';c.fillRect(0,0,1000,180);
-    c.strokeStyle='#a68057';c.lineWidth=4;c.strokeRect(9,9,982,162);
-    print(c,title,500,68,61,'#ffe9c5');print(c,sub,500,131,31,'#89d8d2');marque.texture.needsUpdate=true;
+  // One departure board doubles as the brief, the score and the final reward in VR.
+  const marque = canvasPanel(group,0,3.24,-2.32,4.52,1.045,1280,296);
+  let lastSign;
+  function stationSign(title,sub,challenge,active) {
+    const {matches,count,won}=challenge;
+    const key=[title,sub,matches,active,won].join('|');
+    if(key===lastSign)return;
+    lastSign=key;
+    const c=marque.ctx;
+    c.fillStyle=won?'#124337':'#102733';c.fillRect(0,0,1280,296);
+    c.strokeStyle=won?'#ffd476':'#c6a06f';c.lineWidth=5;c.strokeRect(8,8,1264,280);
+    print(c,title,53,63,61,'#ffedc9','left');
+    print(c,'막차 위치 '+count+'/3 일치',1227,64,49,won?'#ffdb80':'#99f6db','right');
+    print(c,sub,640,141,49,'#f6f9fa');
+    for(let i=0;i<CUES.length;i++){
+      const x=45+i*404, lit=matches[i], current=i===active;
+      c.fillStyle=won?'#ffe29c':lit?'#96efcf':'#294858';
+      c.fillRect(x,189,382,78);
+      if(current){c.strokeStyle='#ffba59';c.lineWidth=9;c.strokeRect(x-4,185,390,86);}
+      const ink=lit?'#0d3636':'#ffffff';
+      c.strokeStyle=ink;c.lineWidth=5;c.beginPath();
+      if(lit){c.moveTo(x+24,229);c.lineTo(x+37,242);c.lineTo(x+61,214);}
+      else c.arc(x+43,228,15,0,Math.PI*2);
+      c.stroke();
+      print(c,(i+1)+'막  '+SIDES[i],220+x,227,48,ink);
+    }
+    marque.texture.needsUpdate=true;
   }
   // The station clock sweeps one turn per full performance and a third for a solo.
-  const clock = new THREE.Group();clock.position.set(2.72,2.82,-3.72);group.add(clock);
+  const clock = new THREE.Group();clock.position.set(3.22,2.87,-3.72);group.add(clock);
   rod(clock,[0,.38,0],[0,1.02,0],.034,brass);
   const dial=mesh(clock,new THREE.CylinderGeometry(.41,.41,.10,48),brass,0,0,0);
   dial.rotation.x=Math.PI/2;
@@ -152,24 +171,24 @@ export function build(api) {
   box(group,0,1.70,-.22,4.54,.054,.23,brass);
   batchStaticMeshes(group,group.children.filter(object=>object.isMesh));
   const buttons=[];
-  let score, cue, track, muted, running, pending, completed, dead=false, token=0;
+  let score, cue, track, muted, running, pending, completed, intro, dead=false, token=0;
   let context=null, buffers=null, voices=null;
   let idleStageDirty=true;
   function button(id,x,y,w,text,fn,selected=()=>false,tint='#efca92') {
     const p=canvasPanel(group,x,y,-.161,w,.224,480,88);
     const controlNames={'level-up':'세기 높이기',side:'음원 위치 바꾸기',mute:'무음 전환'};
     p.m.name='sound-'+id; api.interactive(p.m,fn,typeof text==='string'?text:controlNames[id]);
-    buttons.push({...p,text,selected,tint});
+    buttons.push({...p,id,text,selected,tint});
   }
-  function redraw(){
+  function redraw(next){
     for(const p of buttons){
-      const c=p.ctx,sel=Boolean(p.selected());
+      const c=p.ctx,sel=Boolean(p.selected()),hint=p.id===next;
       const label=typeof p.text==='function'?p.text():p.text;
-      if(p.lastLabel===label && p.lastSelection===sel)continue;
-      p.lastLabel=label;p.lastSelection=sel;
-      c.fillStyle=sel?'#476264':'#152832';c.fillRect(0,0,480,88);
-      c.strokeStyle=sel?p.tint:'#58717e';c.lineWidth=sel?8:3;c.strokeRect(4,4,472,80);
-      print(c,label,240,42,41,sel?'#ffffff':p.tint);
+      if(p.lastLabel===label && p.lastSelection===sel && p.lastHint===hint)continue;
+      p.lastLabel=label;p.lastSelection=sel;p.lastHint=hint;
+      c.fillStyle=hint?'#ffdb94':sel?'#476264':'#152832';c.fillRect(0,0,480,88);
+      c.strokeStyle=hint?'#fff5d6':sel?p.tint:'#58717e';c.lineWidth=sel||hint?8:3;c.strokeRect(4,4,472,80);
+      print(c,label,240,42,41,hint?'#182c37':sel?'#ffffff':p.tint);
       p.texture.needsUpdate=true;
     }
   }
@@ -178,15 +197,29 @@ export function build(api) {
     const clock=running.visualOnly ? performance.now()/1000 : context.currentTime;
     return clamp(clock-running.start,0,running.duration);
   }
-  function readout(q=cue){
+  function readout(q=running && running.lastCue>=0 ? running.lastCue : cue){
     if(!running)idleStageDirty=true;
-    const labels=score[q].map((cell,s)=>STEMS[s]+' '+cell.level).join('   ·   ');
-    stationSign(running?(running.preview?'한 트랙 미리듣기':CUES[q]):'비 오는 밤의 소리극장',labels);
+    const challenge=trainChallenge(score,completed);
+    const [hint,next]=trainHint(score,cue,track,challenge);
+    // Light the whole train on arrival, reusing the existing window materials.
+    dimWindow.color.setHex(challenge.won?0xffe79e:0x949e97);
+    litWindow.color.setHex(challenge.won?0xfffae0:0xf1c487);
+    const title=running ? (running.preview?'한 트랙 미리듣기':(q+1)+'막  '+CUES[q]) :
+      (challenge.won?'막차를 따라가라 · 성공':'막차를 따라가라');
     const cell=score[cue][track];
-    api.setHUD('비 오는 밤의 소리극장',
-      (running?(running.preview?'미리듣는 중':'공연 중'):(completed?'공연 끝 · 다시 편집':'큐와 트랙 선택'))+
-      '  |  '+CUES[cue]+' · '+STEMS[track]+' · 세기 '+cell.level+'/4 · '+SIDES[cell.side]+(muted?' · 무음':''));
-    redraw();
+    const labels=running?.preview ?
+      (cue+1)+'막  ·  '+STEMS[track]+'  ·  세기 '+cell.level+'  ·  '+SIDES[cell.side] :
+      score[q].map((cell,s)=>STEMS[s]+' '+cell.level).join('  ·  ');
+    const brief=intro?'열차와 소리가 반대로 갑니다. ‘막차 저음’을 누르세요':hint;
+    stationSign(title,running?labels:brief,challenge,running?q:-1);
+    let status=challenge.ready?'공연 준비 완료':'소리 편집';
+    if(running)status=running.preview?'미리듣는 중':'공연 중';
+    else if(completed)status=challenge.won?'막차를 따라가라 · 성공':'공연 끝 · 다시 편집';
+    const selection=api.isXR() ? (cue+1)+'막 · '+STEMS[track]+' '+cell.level+' · '+SIDES[cell.side] :
+      CUES[cue]+' · '+STEMS[track]+' · 세기 '+cell.level+'/4 · '+SIDES[cell.side];
+    const line=intro?'음향 감독이 되어 막차 저음을 열차에 맞춰 옮기세요':status+' | '+selection;
+    api.setHUD('비 오는 밤의 소리극장',line+(muted?' · 무음':''));
+    redraw(running?null:next);
   }
   function stop(notify=true){
     token++;pending=false;
@@ -196,7 +229,7 @@ export function build(api) {
   }
   function edit(fn){
     if(running||pending){api.announce('정지를 누른 뒤 편집하세요.');return;}
-    completed=false;fn();readout();
+    completed=false;intro=false;fn();readout();
   }
   function setMute(){
     muted=!muted;voices?.mute(muted);
@@ -206,7 +239,7 @@ export function build(api) {
     readout();
   }
   function reset(){
-    stop(false);score=openingScore();cue=0;track=0;muted=false;completed=false;
+    stop(false);score=openingScore();cue=0;track=0;muted=false;completed=false;intro=true;
     readout();updateStage(0,0,false);
   }
   const cameraPosition=new THREE.Vector3(), cameraQuat=new THREE.Quaternion();
@@ -220,7 +253,7 @@ export function build(api) {
   }
   async function play(preview){
     if(running||pending){api.announce('현재 재생을 정지한 뒤 다시 시작하세요.');return;}
-    const request=++token; pending=true;completed=false;
+    const request=++token; pending=true;completed=false;intro=false;
     try{
       if(!muted){
         if(!context || context.state==='closed'){context=new AudioContext();buffers=null;}
@@ -272,7 +305,7 @@ export function build(api) {
       ring.scale.setScalar(.66+beat*.9);core.scale.setScalar(.65+beat);
       core.rotation.y=seconds*.75;
     });
-    train.position.x=running&&!running.preview ? -3.5+7*clamp(seconds/12,0,1):-2;
+    train.position.x=running&&!running.preview ? -3.5+7*clamp(seconds/running.duration,0,1) : completed?3.5:-2;
   }
   function handleKey(e){
     if(dead||e.repeat||e.ctrlKey||e.altKey||e.metaKey ||
@@ -320,6 +353,7 @@ export function build(api) {
   }
   reset();
   return {reset,dispose,getState:()=>({cue,track,muted,playing:!!running,pending,completed,
+    challenge:trainChallenge(score,completed),
     activeCue:running?.lastCue??null, preview:running?.preview??false,
     score:score.map(row=>row.map(cell=>({...cell})))})};
 }

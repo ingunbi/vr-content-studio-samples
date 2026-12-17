@@ -84,7 +84,9 @@ async function start() {
     const text=liveTitle+'\n'+liveSub;
     if(!xrCard){
       xrCard=makeLabel(text,xrCardStyle);
-      xrCard.position.set(0,-.39,-1.5);camera.add(xrCard);
+      // Place the card clear of the console and of the downward-facing route controls.
+      const y = project==='post' ? .45 : project==='sound' ? -.62 : -.39;
+      xrCard.position.set(0,y,-1.5);camera.add(xrCard);
       return;
     }
     const texture=xrCard.material.map;
@@ -212,6 +214,14 @@ async function start() {
         recentDevice=device;emit(type,source,controllerRay(device));
       });
     }
+  }
+  const mission = {
+    sound:['막차를 따라가라','먼저 ‘공연 재생’을 누르고 눈에 보이는 열차와 귀에 들리는 막차를 비교하세요. ‘막차 저음’을 고른 뒤 1막부터 3막까지 ‘위치’를 바꾸세요. 세기는 1 이상으로 두고 공연을 끝까지 재생합니다. 비와 종은 자유롭게 편집하세요.'],
+    post:['두 통을 전하고 본항으로','종탑섬과 동쪽 등대에 편지를 전하고 본항에 돌아오세요. 이름표를 순서대로 누르고 ‘출항’을 누릅니다. 배달 2/2 후에도 귀항해야 합니다. 12분 안에 돌아오면 급행 성공입니다. 간조에는 흰 부표로 돌아가거나 ‘1분 대기’로 물때를 맞추세요.']
+  }[project];
+  if(mission){
+    const panel=byId('mission'),head=document.createElement('strong'),body=document.createElement('p');
+    head.textContent=mission[0];body.textContent=mission[1];panel.append(head,body);panel.hidden=false;
   }
   byId('help').onclick=()=>{const guide=byId('guide');guide.hidden=!guide.hidden;byId('help').setAttribute('aria-expanded',String(!guide.hidden));};
   byId('reset').onclick=()=>{cancel();if(!isXR()){camera.rotation.set(0,0,0);rig.position.set(0,0,4);camera.position.set(0,1.6,0);}app?.reset();};
