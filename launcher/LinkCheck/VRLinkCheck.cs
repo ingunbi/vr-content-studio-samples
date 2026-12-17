@@ -35,7 +35,7 @@ internal static class Inspection {
     internal static ProcessStartInfo StartInfo(bool air, bool measure) {
         string dir=Folder(air);
         return new ProcessStartInfo(Path.Combine(dir,"Inspection.exe"),
-            measure ? "-vr -ExecCmds=\"defer csvprofile frames=720\"" : "-vr") {
+            "-vr -d3d11" + (measure ? " -ExecCmds=\"defer csvprofile frames=720\"" : "")) {
             WorkingDirectory=dir, UseShellExecute=false
         };
     }

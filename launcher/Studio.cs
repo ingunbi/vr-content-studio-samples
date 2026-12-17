@@ -125,7 +125,7 @@ static class Studio {
                                     MessageBox.Show("열려 있는 점검실 창을 닫고 다시 실행하세요.","VR 안전 점검실");return;
                                 }
                                 string path=id=="airlamp"?@"native\AirLamp\Windows\Inspection.exe":@"native\Windows\Inspection.exe";
-                                Open(Path.Combine(Folder,path),"-DesktopInspection -nohmd -Windowed -ResX=1280 -ResY=800");return;
+                                Open(Path.Combine(Folder,path),"-DesktopInspection -nohmd -d3d11 -Windowed -ResX=1280 -ResY=800");return;
                             }
                             Open(server.Address+(id=="starter"?"starter/?step=1":id=="guide"?"start.html":"?project="+id));
                         };

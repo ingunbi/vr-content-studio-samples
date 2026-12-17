@@ -2,7 +2,7 @@
 
 ## 실행 파일 고르기
 
-[Windows 통합 ZIP](https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.1.2)을 모두 풀고 `VR작품실.exe`를 엽니다. 점검실을 실행하는 데는 UE 에디터가 필요 없습니다. 블루프린트를 편집하려면 `source` 안의 프로젝트를 다른 폴더에 하나씩 풀고 UE 5.9에서 엽니다.
+[Windows 통합 ZIP](https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.1.3)을 모두 풀고 `VR작품실.exe`를 엽니다. 두 점검실 모두 DirectX 11로 시작합니다. 점검실을 실행하는 데는 UE 에디터가 필요 없습니다. 블루프린트를 편집하려면 `source` 안의 프로젝트를 다른 폴더에 하나씩 풀고 UE 5.9에서 엽니다.
 
 ![실제 Windows 실행기. 위쪽은 점검실, 아래쪽은 웹 실습입니다.](launcher.png)
 
