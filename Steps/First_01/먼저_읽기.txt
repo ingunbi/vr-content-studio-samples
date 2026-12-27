@@ -1,0 +1,10 @@
+﻿《VR 가상현실 콘텐츠 제작》 · 김인권 · 아이스큐브랩
+원반 움직이기  /  First_01
+D로 움직이고 R로 되돌리는 원반
+
+1. Windows에서 ZIP을 모두 풀고 이 설명과 같은 폴더에 있는 First.uproject를 엽니다. Unreal Engine 5.9를 선택합니다.
+2. Content/Lab의 L_First 맵에서 시작합니다. BP_First의 Event Graph를 엽니다.
+3. 38쪽에서 결과와 비교합니다. 다음 단계를 이어 만들고 있다면 지금 쓰는 사본에 그대로 저장하세요.
+4. 중간에 막혔다면 지금 작업을 저장하고 에디터를 닫습니다. 필요한 단계의 ZIP을 다른 폴더에 풀어 여세요. 한꺼번에 덮어쓰지 마세요.
+
+https://ingunbi.github.io/vr-content-studio-samples/

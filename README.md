@@ -1,27 +1,31 @@
 # VR 가상현실 콘텐츠 제작
 
-김인권 지음 · 아이스큐브랩
+김인권 지음 · 아이스큐브랩　|　Windows · Unreal Engine 5.9 · 블루프린트
 
-**[세 게임과 블루프린트 받기](https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.2.0/ArcadeLab-UE59-Reef.zip)**　·　[실습 안내 PDF](https://ingunbi.github.io/vr-content-studio-samples/ArcadeLab-Guide.pdf)　·　[화면으로 보는 조작법](https://ingunbi.github.io/vr-content-studio-samples/)
+**[단계별 실습실](https://ingunbi.github.io/vr-content-studio-samples/)**　·　[첫 연습 받기](https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.0/First_00.zip)　·　[실습 안내 PDF](https://ingunbi.github.io/vr-content-studio-samples/Steps-UE59.pdf)　·　[전체 릴리스](https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.3.0)
 
-Windows에 Unreal Engine 5.9를 설치하고 ZIP을 푼 뒤 ArcadeLab 폴더를 엽니다. PC에서 먼저 한 판 해 보고, Quest Link로 PC VR에 연결한 다음 같은 게임을 양손으로 조작해 보세요. 기본 그래픽 설정은 DirectX 11입니다.
+UE 5.9가 처음이면 9쪽에서 원반 하나를 움직여 보세요. 게임마다 시작본인 **00**에는 무대와 부품, 입력 자료와 연출용 노드가 있습니다. 책을 따라 게임 규칙을 직접 연결합니다. 중간에 막히면 01·02를 새 폴더에 풀어 이어서 작업하세요. 03은 완성된 게임입니다. 첫 연습은 00과 01 두 단계입니다.
 
-|순서|목표|PC에서 시작|Quest Link|열어 볼 블루프린트|
+1. 사용하려는 ZIP을 Windows PC에 내려받아 모두 풀어 주세요. 각 ZIP은 하나의 독립 프로젝트입니다.
+2. 원반 연습은 First.uproject, 게임은 ArcadeLab.uproject를 엽니다. Content/Lab 안에서 해당 설계도의 Event Graph를 엽니다.
+3. 편집을 마치면 컴파일하고 모두 저장하세요. 게임별 03 폴더의 _PC.cmd를 실행하면 완성본을 확인할 수 있습니다. 퀘스트에서 Quest Link의 PC VR 화면이 열린 다음에는 PC에서 _VR.cmd를 실행합니다.
+
+|실습|시작|중간 1|중간 2|완성|
 |---|---|---|---|---|
-|하 · 빙하 리그|펭귄보다 먼저 다섯 골 넣기|01_Rink_PC.cmd|01_Rink_VR.cmd|BP_Rink|
-|중 · 부두의 포수|새총으로 해적 풍선 여섯 개 맞히기|02_Harbor_PC.cmd|02_Harbor_VR.cmd|BP_Slingshot|
-|상 · 괴물 낚시|어종마다 다른 입질을 읽고 내 최고 기록 깨기|03_Fish_PC.cmd|03_Fish_VR.cmd|BP_ReefAngler|
+|첫 연습|[First_00 · 9쪽](https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.0/First_00.zip)|—|—|[First_01 · 38쪽](https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.0/First_01.zip)|
+|빙하 리그|[Rink_00 · 39쪽](https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.0/Rink_00.zip)|[Rink_01 · 52쪽](https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.0/Rink_01.zip)|[Rink_02 · 78쪽](https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.0/Rink_02.zip)|[Rink_03 · 103쪽](https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.0/Rink_03.zip)|
+|부두의 포수|[Harbor_00 · 104쪽](https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.0/Harbor_00.zip)|[Harbor_01 · 124쪽](https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.0/Harbor_01.zip)|[Harbor_02 · 154쪽](https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.0/Harbor_02.zip)|[Harbor_03 · 183쪽](https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.0/Harbor_03.zip)|
+|괴물 낚시|[Fish_00 · 184쪽](https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.0/Fish_00.zip)|[Fish_01 · 214쪽](https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.0/Fish_01.zip)|[Fish_02 · 244쪽](https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.0/Fish_02.zip)|[Fish_03 · 283쪽](https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.0/Fish_03.zip)|
 
-[조작과 준비](ArcadeLab/먼저_읽기.md) · [첫 번째 블루프린트 실험](ArcadeLab/블루프린트_첫실험.md) · [프로젝트](ArcadeLab/) · [다운로드 파일 검증](SHA256SUMS)
+## 완성한 뒤 시험하기
 
-![괴물 낚시에서 달빛 가오리를 낚은 장면](docs/ray.png)
+- **첫 연습**　D를 눌러 원반을 옮기고 손을 떼서 멈춰 보세요. R을 누르면 다시 가운데로 돌아옵니다. 헤드셋 없이 키보드로 연습합니다.
+- **빙하 리그**　스페이스바로 시작해 A와 D로 좌우를 막고 W와 S로 앞뒤를 조절합니다. 다섯 골을 먼저 넣으면 이깁니다. 편하게 내민 오른손으로 그립을 쥐었다가 놓고 손을 움직입니다.
+- **부두의 포수**　F를 누른 채 스페이스바로 고무줄을 당기고 A, D, W, S로 조준합니다. 스페이스바를 먼저 놓으면 발사하고 F를 먼저 놓으면 취소합니다. 왼손 그립을 쥔 채 오른손으로 당깁니다. 발사할 때는 오른손 그립만 풉니다.
+- **괴물 낚시**　F로 낚싯대를 들고 스페이스바로 찌를 던집니다. ‘지금!’이 뜨면 한 번 더 눌러 챕니다. R로 감다가 경고가 뜨면 놓으세요. 오른손으로 대를 들고 던집니다. 찌가 잠길 때 들어 올리고 왼손으로 릴 손잡이를 쥐어 감습니다.
 
-## 직접 고쳐 보기
+저장한 낚시 기록은 실행한 프로젝트의 Saved/SaveGames/SchoolPier_v1.sav에 있습니다. ZIP에는 개인 기록을 넣지 않았습니다.
 
-1. 압축을 푼 폴더를 복사해 두세요. 게임을 종료한 뒤 작업할 사본의 ArcadeLab.uproject를 엽니다.
-2. Ctrl+Space로 콘텐츠 드로어를 열고 Content/Lab에서 L_Rink, L_Harbor, L_Fish 중 하나를 엽니다.
-3. 해당 블루프린트의 Event Graph에서 PlacePuck, AimPath, Cast를 각각 검색합니다. 값을 하나 바꿔 Compile을 누르고 저장한 뒤 플레이합니다.
+[단계별 프로젝트 폴더](Steps/)와 [파일별 SHA-256](SHA256SUMS)을 확인할 수 있습니다. 이전 완성 프로젝트는 [v1.2.0](https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.2.0)과 [ArcadeLab](ArcadeLab/)에 보관했습니다.
 
-낚시 기록은 실행한 프로젝트의 Saved/SaveGames/PierRecords_v1.sav에 저장됩니다. 폴더를 옮길 때 이 파일을 챙기세요. 실습 ZIP에는 개인 기록이 없습니다.
-
-Unreal Engine 및 Epic Games의 VR 템플릿에는 [Unreal Engine 라이선스](https://www.unrealengine.com/eula/unreal)가 적용됩니다.
+Unreal Engine과 Epic Games의 VR 템플릿에는 [Unreal Engine 라이선스](https://www.unrealengine.com/eula/unreal)가 적용됩니다.
