@@ -1,38 +1,20 @@
-<!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>VR 가상현실 콘텐츠 제작 · 작품실</title><link rel="stylesheet" href="./studio.css"></head>
-<body>
-<main id="library" hidden>
-  <header><div class="imprint">아이스큐브랩 · 김인권</div><h1>VR 작품실</h1><p>공간 전시, 광학 장비, 한밤의 공연과 섬을 잇는 우편 항로.</p></header>
-  <p class="entry"><a href="start.html">웹 VR 시작 안내</a> · VR 입장과 프레임 확인</p>
-  <nav class="works" aria-label="실행할 작품">
-    <a href="?project=gallery"><img src="previews/gallery.jpg" alt="달의 기록관 전시장"><h2>달의 기록관</h2><p>세 전시물의 단서를 읽고 나만의 전시 순서와 해설을 정한다.</p><strong>전시장 입장 ↗</strong></a>
-    <a href="?project=repair"><img src="previews/repair.jpg" alt="궤도 정비소 조립 작업대"><h2>궤도 정비소</h2><p>관측 장비의 부품을 옮기고 돌려 끼운 뒤 광로를 시험한다.</p><strong>작업대 열기 ↗</strong></a>
-    <a href="?project=sound"><img src="previews/sound.jpg" alt="비 오는 밤의 소리극장 무대"><h2>비 오는 밤의 소리극장</h2><p>열차와 소리가 반대로 움직인다. 음향 감독이 되어 12초 공연에서 둘의 방향을 맞춰 보자.</p><strong>극장 입장 ↗</strong></a>
-    <a href="?project=post"><img src="previews/post.jpg" alt="등대와 종탑섬을 잇는 우편선"><h2>해협 우편선</h2><p>종탑섬과 동쪽 등대에 편지를 전하자. 물때를 잘 고르면 12분 안에 본항에 돌아올 수 있다.</p><strong>본항으로 ↗</strong></a>
-  </nav>
-  <p class="starter"><a href="starter/index.html">카메라와 광선부터 만들기 · 시선 측정실 4단계 →</a></p>
-</main>
-<main id="player" hidden><div id="stage"></div>
-  <header class="toolbar"><a href="./">← 작품실</a><h1 id="name"></h1><div class="tools"><button id="help" aria-expanded="false">조작</button><button id="reset">처음부터</button><button id="enterVR" disabled>VR 확인 중</button></div></header>
-  <aside id="guide" hidden><section id="mission" hidden></section>마우스로 대상을 누르세요. 오른쪽 버튼을 누른 채 끌거나 방향키로 시선을 돌립니다. 화면 중앙을 조준할 때는 Enter로 누르고 뗄 수 있습니다. VR에서는 컨트롤러로 가리키고 트리거를 사용하세요.<br><a href="start.html" target="_blank" rel="noopener">웹 VR 시작 안내</a> · VR 기기 필요가 뜰 때</aside>
-  <section id="hud" aria-label="작품 진행"><b id="title"></b><span id="subtitle"></span><small id="focus"></small></section>
-  <p id="notice" role="status" aria-live="polite"></p>
-</main>
-<section id="startup-error" hidden role="alert" style="position:fixed;inset:0;z-index:10;background:#12242e;color:white;padding:6vw;overflow:auto;font:18px/1.7 system-ui,sans-serif">
-<h2>작품실을 여는 방법</h2><p id="cause"></p>
-<p>Windows 통합 ZIP을 모두 풀고 VR작품실.exe를 여세요. 실행하는 동안 이 창을 열어 두세요.</p>
-<p>코드를 편집하려면 web 폴더에서 다음 명령을 실행하세요. GitHub 소스에서는 docs 폴더입니다.</p>
-<pre style="white-space:pre-wrap">python -m http.server 8000 --bind 127.0.0.1</pre>
-<a style="color:#baf1e1" href="http://127.0.0.1:8000/">이 PC에서 열기</a>　<a style="color:#baf1e1" href="https://ingunbi.github.io/vr-content-studio-samples/start.html">공개 웹 VR 시작 안내</a>
-</section>
-<script>
-if(location.protocol==='file:'){
-  document.querySelector('#cause').textContent='지금은 HTML 파일을 직접 열었습니다. 브라우저에서 실습 모듈을 읽으려면 서버로 접속하세요.';
-  document.querySelector('#startup-error').hidden=false;
-}else{
-  import('./studio.mjs').catch(error=>{
-    document.querySelector('#cause').textContent='시작 모듈을 읽지 못했습니다. 폴더를 통째로 풀었는지 확인하고 개발자 도구의 네트워크 탭에서 실패한 파일을 찾으세요. '+error.message;
-    document.querySelector('#startup-error').hidden=false;
-  });
-}
-</script></body></html>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VR 가상현실 콘텐츠 제작 · 세 게임 실습</title>
+<meta name="description" content="김인권의 언리얼 엔진 5.9 블루프린트 실습. 빙하 리그, 부두의 포수, 괴물 낚시를 PC와 Quest Link에서 열어 보세요.">
+<style>
+*{box-sizing:border-box}body{background:#f5f4ed;color:#112e38;font:17px/1.7 'Malgun Gothic',sans-serif;letter-spacing:-.03em;margin:0;word-break:keep-all;overflow-wrap:anywhere}header,article,footer,main{max-width:1120px;margin:auto;padding:24px 5%}header,footer{display:flex;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #a2b8b7}a{color:#00625c;text-underline-offset:.25em}header b,small{color:#00685d;letter-spacing:.08em;font-weight:700}header a{font-weight:bold}h1,h2{line-height:1.28;letter-spacing:-.07em;margin:.3em 0}h1{font-size:clamp(34px,4.2vw,59px)}h2{font-size:clamp(27px,3vw,37px)}p{margin:.6em 0 1em}img{width:100%;height:auto;display:block;border-radius:10px}.hero,section{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:4%;padding:44px 0;border-bottom:1px solid #aec1c1}.hero{padding-top:20px}.start{color:white;background:#00665c;padding:13px 18px;border-radius:6px;text-decoration:none;display:inline-block;font-weight:bold;margin:0 18px 12px 0}.row{display:grid;grid-template-columns:1fr 1fr;gap:23px;margin:26px 0}figure{margin:0}figcaption{font-size:15px;margin:.6em 0}code{font:14px/1.8 Consolas,monospace;color:#00665c}nav{padding:15px 0;display:flex;gap:15px;flex-wrap:wrap;border-bottom:1px solid #aec1c1}footer{font-size:15px;border-top:1px solid #aec1c1;gap:14px;margin-top:28px}details{padding:13px 0;border-bottom:1px solid #aec1c1}summary{cursor:pointer;font-weight:700}a:focus-visible,summary:focus-visible{outline:3px solid #bd5c2c}ol{padding-left:1.2em}
+@media(max-width:780px){.hero,section,.row{grid-template-columns:1fr;gap:18px}.hero,section{padding:25px 0}body{font-size:16px}header{font-size:14px}}
+</style></head><body>
+<header><b>아이스큐브랩　/　실습 자료</b><a href="https://github.com/ingunbi/vr-content-studio-samples">GitHub ↗</a></header>
+<main><div class="hero"><div><small>UNREAL ENGINE 5.9</small><h1>VR 가상현실<br>콘텐츠 제작</h1><p>김인권 지음</p><p>한 손으로 퍽을 치고, 양손으로 새총을 당기고, 직접 릴을 돌려 보세요. 세 게임을 열어 블루프린트를 고칠 수 있습니다.</p><a class="start" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.2.0/ArcadeLab-UE59-Reef.zip">실습 ZIP 받기 ↓</a><a href="ArcadeLab-Guide.pdf">실습 안내 PDF</a><br><code>Windows · DX11 · PC VR · v1.2.0</code></div><img src="ray.png" alt="달빛 가오리를 잡고 어종별 최고 기록을 확인하는 장면"></div>
+<nav><a href="#begin">첫 실행</a><a href="#rink">빙하 리그</a><a href="#harbor">부두의 포수</a><a href="#fish">괴물 낚시</a><a href="#help">문제 해결</a></nav>
+<div id="begin"><h2>키보드로 먼저 한 판</h2><ol><li>Windows PC에 언리얼 엔진 5.9를 설치하고 ZIP을 풉니다.</li><li>ArcadeLab 폴더에서 이름이 <code>_PC.cmd</code>로 끝나는 파일을 두 번 클릭합니다.</li><li>VR은 Quest Link에서 PC 화면을 연 뒤 <code>_VR.cmd</code>를 실행합니다. 게임을 바꿀 때는 Alt+F4로 지금 창을 닫습니다.</li></ol></div>
+<section id="rink"><img src="rink.png" alt="펭귄을 상대로 주황 말렛으로 퍽을 치는 빙판"><div><small>01　하　/　한 손</small><h2>빙하 리그</h2><p>다섯 골을 먼저 넣으면 이겨요. 오른손을 편한 곳에 두고 그립을 한 번 쥐세요. 펭귄이 한쪽으로 움직일 때 반대쪽을 노려 보세요.</p><p><b>PC</b>　스페이스바로 시작하고 W·A·S·D로 말렛을 움직여요.</p><code>01_Rink_PC.cmd　·　L_Rink<br>BP_Rink　/　PlacePuck</code></div></section>
+<section id="harbor"><img src="harbor.png" alt="새총을 당겨 점선 끝으로 풍선을 겨냥하는 모습"><div><small>02　중　/　양손 조준</small><h2>부두의 포수</h2><p>공 열 개로 해적 풍선 여섯 개를 맞혀요. 왼손으로 새총을 잡고 오른손으로 당긴 다음 오른손 그립만 놓으세요. 왼손부터 놓으면 취소돼요.</p><p><b>PC</b>　F와 스페이스바를 차례로 누른 채 조준하고 스페이스바만 놓아요.</p><code>02_Harbor_PC.cmd　·　L_Harbor<br>BP_Slingshot　/　AimPath</code></div></section>
+<section id="fish"><img src="puff.png" alt="밤송이복 길이와 어종별 최고 기록"><div><small>03　상　/　잡기와 회전</small><h2>괴물 낚시</h2><p>오른손으로 대를 잡고 살짝 들어 내리세요. 찌가 잠기면 대를 들어 챈 뒤 왼손으로 릴 손잡이를 쥐고 돌리세요. 빨간 경고가 뜨면 잠깐 멈춰요.</p><p><b>PC</b>　F로 잡고 스페이스바로 던지고 채요. R을 누르면 감고 떼면 멈춰요.</p><code>03_Fish_PC.cmd　·　L_Fish<br>BP_ReefAngler　/　Cast</code></div></section>
+<h2>찌가 움직이는 방향을 보세요</h2><div class="row"><figure><img loading="lazy" src="angler.png" alt="산호 아귀 포획"><figcaption><b>산호 아귀</b>　묵직하게 두 번 당겨요.</figcaption></figure><figure><img loading="lazy" src="puff.png" alt="밤송이복 포획"><figcaption><b>밤송이복</b>　짧게 세 번 쪼아요.</figcaption></figure><figure><img loading="lazy" src="storm.png" alt="번개 상어 포획"><figcaption><b>번개 상어</b>　오른쪽으로 홱 낚아채요.</figcaption></figure><figure><img loading="lazy" src="ray.png" alt="달빛 가오리 포획"><figcaption><b>달빛 가오리</b>　왼쪽으로 길게 끌어요.</figcaption></figure></div>
+<h2 id="help">실습하다 막혔다면</h2>
+<details><summary>다른 게임이 열려요</summary><p>uproject로 열면 빙하 리그가 먼저 보입니다. 콘텐츠 드로어의 Content/Lab에서 원하는 L_ 맵을 열어 주세요.</p></details>
+<details><summary>헤드셋에 게임이 안 보여요</summary><p>창을 닫고 Quest Link에서 PC VR 화면이 뜨는지 먼저 확인하세요. 그다음 PC에서 이름이 _VR.cmd로 끝나는 파일을 실행하세요.</p></details>
+<details><summary>기록은 어디에 저장되나요?</summary><p>같은 프로젝트 폴더로 다시 열면 최고 기록과 잡은 마릿수가 남습니다. 폴더를 옮길 때 <code>Saved/SaveGames/PierRecords_v1.sav</code>도 옮겨 주세요.</p></details>
+</main><footer>김인권　·　아이스큐브랩<a href="https://github.com/ingunbi/vr-content-studio-samples/releases/latest">최신 다운로드와 변경 기록 ↗</a></footer></body></html>

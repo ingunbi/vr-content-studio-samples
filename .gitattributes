@@ -1,1 +1,6 @@
-* -text
+*.uasset binary
+*.umap binary
+*.cmd -text
+*.ini -text
+*.md -text
+*.uproject -text
