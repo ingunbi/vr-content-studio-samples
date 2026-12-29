@@ -5,3 +5,5 @@
 *.md -text
 *.uproject -text
 Steps/**/*.txt -text
+*.pdf binary
+SHA256SUMS text eol=lf

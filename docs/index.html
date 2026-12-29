@@ -1,25 +1,669 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>단계별 실습실 | VR 가상현실 콘텐츠 제작</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#faf9f5;color:#122f39;font:16px/1.68 'Malgun Gothic',sans-serif;word-break:keep-all;letter-spacing:-.02em;overflow-wrap:anywhere}header,main,footer{width:min(1090px,90%);margin:auto}header,nav,footer{display:flex;gap:16px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;padding:22px 0;border-bottom:2px solid #173e4e}a{color:#075963;text-underline-offset:4px}h1,h2{letter-spacing:-.055em;line-height:1.22;margin:14px 0 22px}h1{font-size:clamp(36px,4.7vw,63px)}h2{font-size:clamp(26px,3.2vw,38px)}img{width:100%;height:auto;display:block;border-radius:8px}.hero,section{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:5%;padding:42px 0;border-bottom:1px solid #bdccce}.hero img{aspect-ratio:1.58;object-fit:cover}.hero a{display:inline-block;margin:8px 10px 5px 0}.main{background:#07595d;color:#fff;padding:12px 18px;border-radius:5px;text-decoration:none;font-weight:700}.eyebrow,header b,code{font-size:14px;color:#125b62;letter-spacing:.025em;font-weight:bold}nav{padding:14px 0;border-bottom:1px solid #b7c3c1}nav a{text-decoration:none;font-weight:bold}nav a:hover{text-decoration:underline}.intro{margin-top:29px;font-size:17px}aside{background:#e2f0ee;padding:20px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-radius:7px}button,input{background:#fff;color:#173f46;padding:7px 12px;border:1px solid #8cabab;border-radius:4px;font:inherit}input{width:100px}button{cursor:pointer}output{font-size:15px}output a{font-weight:bold}p{margin:12px 0}small{display:block;color:#445f65;font:13px/1.8 Consolas,sans-serif}.file{display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;text-decoration:none;padding:17px 5px;border-bottom:1px solid #c4d2d0}.file:first-child{border-top:2px solid #1c5b62}.file:hover{background:#eaf2ee}.step{color:white;font-size:14px;font-weight:bold;background:#236468;text-align:center;padding:6px 0;border-radius:4px}.file span:last-child{font-size:14px}.steps{min-width:0}details{border-top:1px solid #b9caca;padding:14px 0}summary{cursor:pointer;font-weight:bold}footer{padding:25px 0;margin-top:26px;border-top:1px solid #b9caca;font-size:14px}#help{margin-top:34px}a:focus-visible{outline:3px solid #bc642a}@media(max-width:770px){.hero,section{grid-template-columns:1fr;gap:20px;padding:26px 0}body{font-size:15px}.file{grid-template-columns:34px 1fr;gap:4px 10px}.file span:last-child{grid-column:2}.step{grid-row:1/3}aside{padding:16px}header{font-size:14px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}.quest{padding:clamp(18px,3vw,38px);margin:30px 0;background:#e5f0ed;border-top:3px solid #165659;overflow-wrap:anywhere}.quest h2{margin:6px 0 12px}.quest p{max-width:850px}.quest li{margin:6px 0}.quest ol{padding-left:1.35em}.quest .main{margin:4px 0}.quest b{color:#144847}nav{flex-wrap:wrap}</style></head><body>
-<header><b>아이스큐브랩　/　단계별 실습실</b><a href="https://github.com/ingunbi/vr-content-studio-samples">GitHub ↗</a></header><main>
-<div class="hero" id="begin"><div><span class="eyebrow">UNREAL ENGINE 5.9　·　v1.3.1</span><h1>VR 가상현실<br>콘텐츠 제작</h1><p>김인권 지음</p><p>키보드로 원반 하나를 움직이는 연습부터 시작합니다. 이어서 직접 만든 세 게임을 두 손으로 즐겨 보세요.</p><a href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/First_00.zip" class="main">첫 연습 받기 ↓</a><a href="Steps-UE59.pdf">실습 안내 PDF</a></div><img src="course-fish.png" alt="괴물 낚시에서 직접 낚은 달빛 가오리"></div>
-<nav><a href="#first">첫 연습</a><a href="#rink">빙하 리그</a><a href="#harbor">부두의 포수</a><a href="#fish">괴물 낚시</a><a href="#quest3">퀘스트 3</a><a href="#help">문제 해결</a></nav>
-<p class="intro"><b>처음에는 00 하나만 받으세요.</b> Windows에서 ZIP을 모두 풀고 안에 있는 .uproject를 엽니다. 같은 폴더에 계속 저장하면서 만들면 됩니다. 막혔을 때는 원하는 단계의 파일을 다른 폴더에 풀어 비교하세요. 완성된 세 게임은 03에서 바로 해 볼 수 있습니다.</p>
-<aside><form id="jump"><label for="pn">지금 읽는 쪽　</label><input type="number" id="pn" placeholder="예) 142" min="9" max="283" required> <button type="submit">파일 찾기</button></form><output id="ans" aria-live="polite">9~283쪽에서 이어 만들 수 있는 파일을 찾습니다.</output></aside>
-<section id="first"><div><span class="eyebrow">준비　·　BP_First</span><h2>첫 연습</h2><img width="1500" height="900" src="course-first.png" alt="첫 연습 완성 장면"><p>D를 눌러 원반을 옮기고 손을 떼서 멈춰 보세요. R을 누르면 다시 가운데로 돌아옵니다.</p><p>헤드셋 없이 키보드로 연습합니다.</p><code>First.uproject</code></div><div class="steps"><a class="file" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/First_00.zip" download><span class="step">00</span><span><b>작업할 바닥과 재질 네 가지</b><small>First_00.zip　37 KB</small></span><span>시작 · 9쪽 ↓</span></a><a class="file" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/First_01.zip" download><span class="step">01</span><span><b>D로 움직이고 R로 되돌리는 원반</b><small>First_01.zip　57 KB</small></span><span>완성 · 38쪽 ↓</span></a></div></section><section id="rink"><div><span class="eyebrow">하　·　BP_Rink</span><h2>빙하 리그</h2><img width="1500" height="900" src="course-rink.png" alt="빙하 리그 완성 장면"><p>PC에서는 스페이스바로 시작합니다. A와 D로 좌우를 막고 W와 S로 앞뒤를 조절하세요. 먼저 다섯 골을 넣으면 이깁니다.</p><p>VR에서는 오른손 그립으로 시작합니다. 다시 쥐면 현재 손 위치를 기준으로 말렛이 가운데로 옵니다.</p><code>01_Rink_PC.cmd　/　01_Rink_VR.cmd</code></div><div class="steps"><a class="file" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Rink_00.zip" download><span class="step">00</span><span><b>경기장과 부품 준비</b><small>Rink_00.zip　1.1 MB</small></span><span>시작 · 39쪽 ↓</span></a><a class="file" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Rink_01.zip" download><span class="step">01</span><span><b>키보드로 말렛 이동</b><small>Rink_01.zip　1.1 MB</small></span><span>이어 하기 · 52쪽 ↓</span></a><a class="file" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Rink_02.zip" download><span class="step">02</span><span><b>서브와 득점 완성</b><small>Rink_02.zip　1.1 MB</small></span><span>이어 하기 · 78쪽 ↓</span></a><a class="file" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Rink_03.zip" download><span class="step">03</span><span><b>펭귄 대전과 VR 완성</b><small>Rink_03.zip　1.2 MB</small></span><span>완성 · 103쪽 ↓</span></a></div></section><section id="harbor"><div><span class="eyebrow">중　·　BP_Slingshot</span><h2>부두의 포수</h2><img width="1500" height="900" src="course-harbor.png" alt="부두의 포수 완성 장면"><p>F를 누른 채 스페이스바로 고무줄을 당기고 A, D, W, S로 조준합니다. 스페이스바를 먼저 놓으면 발사하고 F를 먼저 놓으면 취소합니다.</p><p>VR에서는 왼손 그립을 쥔 채 오른손으로 당겨 오른손 그립만 풉니다. 세 표적이 돌아온 뒤 다시 당기세요.</p><code>02_Harbor_PC.cmd　/　02_Harbor_VR.cmd</code></div><div class="steps"><a class="file" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Harbor_00.zip" download><span class="step">00</span><span><b>무대와 부품만 놓인 부두</b><small>Harbor_00.zip　1.1 MB</small></span><span>시작 · 104쪽 ↓</span></a><a class="file" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Harbor_01.zip" download><span class="step">01</span><span><b>두 손으로 당기는 새총</b><small>Harbor_01.zip　1.2 MB</small></span><span>이어 하기 · 124쪽 ↓</span></a><a class="file" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Harbor_02.zip" download><span class="step">02</span><span><b>풍선을 맞히고 점수 올리기</b><small>Harbor_02.zip　1.3 MB</small></span><span>이어 하기 · 154쪽 ↓</span></a><a class="file" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Harbor_03.zip" download><span class="step">03</span><span><b>양손 그립으로 즐기는 부두의 포수</b><small>Harbor_03.zip　1.3 MB</small></span><span>완성 · 183쪽 ↓</span></a></div></section><section id="fish"><div><span class="eyebrow">상　·　BP_ReefAngler</span><h2>괴물 낚시</h2><img width="1500" height="900" src="course-fish.png" alt="괴물 낚시 완성 장면"><p>F로 낚싯대를 들고 스페이스바로 찌를 던집니다. ‘지금!’이 뜨면 한 번 더 눌러 챕니다. R로 감다가 경고가 뜨면 놓으세요.</p><p>오른손으로 대를 들고 던집니다. 찌가 잠길 때 들어 올리고 왼손으로 릴 손잡이를 쥐어 감습니다.</p><code>03_Fish_PC.cmd　/　03_Fish_VR.cmd</code></div><div class="steps"><a class="file" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Fish_00.zip" download><span class="step">00</span><span><b>부두와 소품만 준비한 시작본</b><small>Fish_00.zip　17.5 MB</small></span><span>시작 · 184쪽 ↓</span></a><a class="file" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Fish_01.zip" download><span class="step">01</span><span><b>던지기와 챔질까지 완성</b><small>Fish_01.zip　17.5 MB</small></span><span>이어 하기 · 214쪽 ↓</span></a><a class="file" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Fish_02.zip" download><span class="step">02</span><span><b>네 어종을 낚는 PC 게임 완성</b><small>Fish_02.zip　17.5 MB</small></span><span>이어 하기 · 244쪽 ↓</span></a><a class="file" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Fish_03.zip" download><span class="step">03</span><span><b>양손 조작과 기록 저장까지 완성</b><small>Fish_03.zip　17.6 MB</small></span><span>완성 · 283쪽 ↓</span></a></div></section>
-<div id="quest3" class="quest"><span class="eyebrow">META QUEST 3　/　USB QUEST LINK</span>
-<h2>퀘스트 3로 세 게임 시작하기</h2><p>2026년 12월 29일, 퀘스트 3를 USB 케이블로 Windows PC에 연결해 v1.3.1의 세 게임 완성본을 모두 플레이했습니다. 부두의 포수에서는 표적 위로 옮긴 점수판이 잘 보였습니다. 실습 환경은 Unreal Engine 5.9, DirectX 11, OpenXR입니다.</p><ol><li>컴파일하고 저장한 뒤 편집기를 닫으세요. Quest Link로 PC에 연결하고 헤드셋에 PC VR 화면이 뜰 때까지 기다리세요.</li><li>작업한 폴더에서 해당 게임의 실행 파일을 여세요. 완성본을 바로 해 보려면 03 ZIP을 새 폴더에 푸세요.</li><li>다음 게임을 켜기 전에 이전 게임을 종료하세요. 낚시 250·263쪽에서는 편집기의 VR Preview를 쓰세요.</li></ol><p><b>빙하 리그 · 102쪽</b>　01_Rink_VR.cmd<br>오른손을 편하게 놓고 그립을 쥐었다 놓은 뒤 손을 좌우로 움직이세요.</p>
-<p><b>부두의 포수 · 180쪽</b>　02_Harbor_VR.cmd<br>왼손으로 새총을 잡고 오른손으로 당기세요. 표적 위에서 HIT와 BALLS를 찾으세요.</p>
-<p><b>괴물 낚시 · 283쪽</b>　03_Fish_VR.cmd<br>오른손으로 낚싯대를 들고 찌를 던지세요. 챔질한 다음 왼손으로 릴을 돌리세요.</p>
-<a class="main" href="Quest3-UE59.pdf">퀘스트 3 실습 안내서 받기 · A4 한 장 ↓</a></div>
-<h2 id="help">막혔을 때</h2><details open><summary>시작본에서 키를 눌러도 반응이 없어요.</summary><p>00은 규칙을 직접 넣는 단계입니다. 원반은 First.uproject, 나머지는 ArcadeLab.uproject를 열어 Content/Lab에서 시작하세요. 완성본의 조작법은 각 게임 사진 밑에 있습니다.</p></details>
-<details><summary>에디터에서 고친 내용이 게임에 안 보여요.</summary><p>컴파일하고 모두 저장한 뒤 에디터를 닫으세요. 방금 편집한 폴더의 _PC.cmd를 엽니다. UE59_ROOT가 뜨면 책 292쪽의 경로 설정을 확인하세요.</p></details>
-<details><summary>헤드셋에는 게임이 안 떠요.</summary><p>PC용 게임 창과 편집기를 닫으세요. 헤드셋에서 Quest Link로 PC에 연결한 뒤 PC VR 화면이 보이면 해당 게임의 _VR.cmd 파일 하나만 여세요. 창이 열려도 빙판이나 부두가 나타날 때까지 잠시 기다리세요. 첫 연습은 편집기에서 Play로 실행하세요.</p></details>
-<details><summary>표적을 세 개 맞힌 뒤 점선이 사라졌어요.</summary><p>표적이 다시 보일 때까지 기다리세요. 이미 당겼다면 왼손은 그대로 두고 오른손 그립을 놓았다가 다시 쥐세요. PC에서 163쪽의 열 발 시험을 시작할 때는 두 키를 놓고 별이 사라진 뒤 R을 누릅니다.</p></details>
-<details><summary>낚싯대가 두 번째 F에 반응하지 않아요.</summary><p>191~193쪽에서 F의 Released가 PcLatch를 끄는 별도 Set에 이어지는지 보세요.</p></details>
-<details><summary>250쪽과 263쪽에서도 _VR.cmd를 여나요?</summary><p>이 두 실습은 편집기 안에서 진행합니다. 저장하고 편집기를 닫은 뒤 Quest Link에서 PC VR 화면이 뜨면 작업한 ArcadeLab.uproject를 다시 열고 Play 옆의 VR Preview를 고르세요.</p></details>
-<details><summary>낚시 기록은 어디에 있나요?</summary><p>진행한 폴더의 Saved/SaveGames/SchoolPier_v1.sav에 저장됩니다. 다른 단계의 ZIP을 풀면 기록이 자동으로 옮겨지지 않습니다.</p></details>
-</main><footer><a href="https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.3.1">단계별 파일 전체</a><a href="https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.2.0">이전 완성 프로젝트</a><a href="#begin">맨 위로</a></footer><script type="application/json" id="checkpoints">[[9, "First_00", "작업할 바닥과 재질 네 가지", "https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/First_00.zip"], [38, "First_01", "D로 움직이고 R로 되돌리는 원반", "https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/First_01.zip"], [39, "Rink_00", "경기장과 부품 준비", "https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Rink_00.zip"], [52, "Rink_01", "키보드로 말렛 이동", "https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Rink_01.zip"], [78, "Rink_02", "서브와 득점 완성", "https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Rink_02.zip"], [103, "Rink_03", "펭귄 대전과 VR 완성", "https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Rink_03.zip"], [104, "Harbor_00", "무대와 부품만 놓인 부두", "https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Harbor_00.zip"], [124, "Harbor_01", "두 손으로 당기는 새총", "https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Harbor_01.zip"], [154, "Harbor_02", "풍선을 맞히고 점수 올리기", "https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Harbor_02.zip"], [183, "Harbor_03", "양손 그립으로 즐기는 부두의 포수", "https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Harbor_03.zip"], [184, "Fish_00", "부두와 소품만 준비한 시작본", "https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Fish_00.zip"], [214, "Fish_01", "던지기와 챔질까지 완성", "https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Fish_01.zip"], [244, "Fish_02", "네 어종을 낚는 PC 게임 완성", "https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Fish_02.zip"], [283, "Fish_03", "양손 조작과 기록 저장까지 완성", "https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.3.1/Fish_03.zip"]]</script><script>
-const steps=JSON.parse(document.getElementById('checkpoints').textContent),id=n=>document.getElementById(n);
-id('jump').onsubmit=e=>{e.preventDefault();let n=Number(id('pn').value),dst=id('ans');dst.textContent='';
-if(n<9||n>283||!Number.isInteger(n)){dst.textContent='실습 본문의 9~283쪽을 입력하세요.';return}
-let [page,key,desc,href]=steps.filter(row=>row[0]<=n).pop(),a=document.createElement('a');a.textContent=key+'.zip ↓';a.href=href;dst.append(a,'　'+page+'쪽부터 · '+desc)};
-</script></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="김인권의 《VR 가상현실 콘텐츠 제작》 실습실. 언리얼 엔진 5.9 블루프린트로 원반을 움직이고 VR 게임 세 편과 심화 실습 두 편을 만듭니다. 지금 읽는 쪽에 맞는 프로젝트를 내려받으세요.">
+<meta name="theme-color" content="#fcfcf9">
+<title>단계별 실습실 | VR 가상현실 콘텐츠 제작</title>
+<style>
+:root {
+  --ink:#102b45; --blue:#065ac5; --link:#084b9e; --muted:#4b6178; --line:#d6e0e8;
+  --paper:#fcfcf9; --wash:#edf5ff; --soft:#eef4f6; --teal:#086e69;
+  --radius:16px; --mono:Consolas, "Liberation Mono", monospace;
+  scroll-padding-top:20px; color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--paper); color:var(--ink); font:16px/1.65 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; margin:0; word-break:keep-all; overflow-wrap:anywhere; letter-spacing:-.025em}
+h1,h2,h3,p,ol,dl,dd,figure{margin:0}
+h1,h2,h3{line-height:1.2; letter-spacing:-.05em}
+h1{font-size:clamp(42px,5vw,64px); margin:18px 0 16px; line-height:1.12; letter-spacing:-.072em}
+h2{font-size:clamp(28px,3.15vw,40px)}
+h3{font-size:20px}
+a{color:var(--link); text-underline-offset:4px; text-decoration-thickness:1px; text-decoration-color:#85a8d1}
+a:hover{text-decoration-color:currentColor; color:#003e94}
+button,input{font:inherit; color:inherit; letter-spacing:inherit; border:0; border-radius:10px}
+button,summary{cursor:pointer}
+code,kbd{font: .92em/1.5 var(--mono); letter-spacing:0}
+kbd{padding:1px 4px; border:1px solid #cfdce3; border-bottom-width:2px; border-radius:5px; white-space:nowrap; background:white; color:#162f4e; font-size:.9em; font-weight:bold}
+a:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #2672ee; outline-offset:4px}
+svg{vertical-align:middle; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+img{display:block; width:100%; height:auto; aspect-ratio:5/3; object-fit:contain; border-radius:var(--radius); background:#dae9f6}
+[hidden]{display:none!important}
+.wrap{width:min(1120px,90%); margin-inline:auto}
+.skip{position:absolute; z-index:10; top:0; left:5%; background:var(--ink); color:white; padding:12px; transform:translateY(-150%)}
+.skip:focus{transform:none}
+header,header nav,.brand,.actions,.display-nav,figcaption,.index,.finder,.row,.course-meta,.file,footer,.footlinks{display:flex; align-items:center; gap:16px}
+header,footer,figcaption{justify-content:space-between}
+header{padding-block:22px; font-size:15px; font-weight:700}
+header a,.index a,.display-nav a,.brand,figcaption a,.file,footer a,.btn{text-decoration:none}
+header a,.index a,footer a{color:var(--ink)}
+header a:hover,.index a:hover,footer a:hover,figcaption a:hover{text-decoration:underline}
+.brand{gap:10px; font-size:18px; letter-spacing:-.045em}
+.brand strong{font-weight:800}
+.brand span{border-left:1px solid #a4afbc; margin-left:3px; padding-left:13px; font-size:15px; color:var(--muted)}
+.brand svg{width:35px; height:35px; flex:none; stroke:none}
+header nav{gap:24px}
+.editions{display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:24px; background:#ebf1f5; padding:14px 22px; border-radius:12px; font-size:14px}
+.editions h2{font-size:16px}
+.editions .old{display:flex; gap:6px 16px; flex-wrap:wrap; align-items:center}
+.editions .old span{font-weight:600}
+.editions a{font-weight:700}
+.editions a svg{margin-right:4px}
+.editions .previous{border-left:1px solid #c8d5e0; padding-left:24px}
+.hero{display:grid; grid-template-columns:.92fr 1.08fr; gap:6%; align-items:center; padding-block:50px 32px}
+.eyebrow{font:700 13px/1.4 var(--mono); color:var(--link); letter-spacing:.035em}
+.eyebrow:before{content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:#ee6934; vertical-align:1px; margin-right:.65em}
+.author{font-size:15px; margin-bottom:24px; color:var(--muted)}
+.lead{font-size:clamp(17px,1.7vw,20px); font-weight:700; letter-spacing:-.045em; line-height:1.5}
+.lead+p{margin-top:6px; max-width:455px; color:var(--muted)}
+.actions{flex-wrap:wrap; gap:16px 22px; font-size:15px; font-weight:700; margin-top:24px}
+.btn{display:inline-flex; justify-content:center; gap:9px; align-items:center; background:var(--blue); padding:12px 20px; border-radius:10px; color:white; font-weight:700; white-space:nowrap; min-height:46px}
+.btn:hover{color:white; background:#0047ab}
+figcaption{margin-top:12px; font-size:14px; color:var(--muted); gap:8px}
+figcaption a{font-weight:700; color:var(--ink); margin-left:10px}
+.display-nav{gap:6px}
+.display-nav button{display:grid; place-items:center; border:1px solid #cfdae4; border-radius:50%; width:40px; height:40px; background:transparent; color:var(--ink)}
+.display-nav button:hover{background:var(--wash); border-color:#96b5dd}
+.finder{flex-wrap:wrap; background:var(--ink); padding:22px 28px; border-radius:var(--radius); color:white; gap:12px 26px}
+.row{flex-wrap:wrap; gap:10px 22px}
+.row label{display:flex; align-items:center; gap:10px; font-size:18px; font-weight:bold}
+.searchbox{display:flex; position:relative; gap:7px; align-items:center}
+.searchbox input{padding:9px 38px 9px 14px; width:130px; color:var(--ink); font-size:16px; font-weight:600; min-height:46px; appearance:textfield; -moz-appearance:textfield}
+.searchbox input::-webkit-inner-spin-button,.searchbox input::-webkit-outer-spin-button{-webkit-appearance:none; margin:0}
+.searchbox input::placeholder{color:#607390; font-weight:normal}
+.searchbox .unit{position:absolute; left:99px; color:var(--muted); pointer-events:none}
+.searchbox .btn{background:#a6e7df; color:#092b42; padding:10px 18px}
+.searchbox .btn:hover{background:#d1faf0}
+.finder output{font-size:15px; flex:1 1 320px; color:#dfeaf9; padding-left:26px; border-left:1px solid #526a83}
+.finder a{color:#cbfff7; text-decoration-color:#86d8cc; font-weight:bold; margin-right:10px; display:inline-block}
+.finder a:hover{color:white}
+.finder output strong{color:white; font-weight:600; margin-right:10px}
+.finder :focus-visible,.quest :focus-visible{outline-color:#ffb27f}
+.index{justify-content:space-between; gap:12px 18px; flex-wrap:wrap; padding:18px 18px 22px; font-size:15px; font-weight:700; border-bottom:1px solid var(--line)}
+.index a{padding:5px 0}
+.index a:nth-last-child(-n+2){color:var(--link)}
+.guide{display:grid; grid-template-columns:1fr 1fr 1fr; gap:3%; padding-block:34px 46px; font-size:15px; line-height:1.65; color:var(--muted)}
+.guide h3{font-size:17px; color:var(--ink); margin-bottom:9px}
+.guide h3 span{font:700 15px var(--mono); letter-spacing:0; color:var(--blue); margin-right:8px}
+.guide code{color:var(--ink)}
+
+.course{display:grid; grid-template-columns:.93fr 1.07fr; align-items:start; column-gap:6%; grid-template-areas:"picture title" "picture files" "controls files"; border-top:1px solid var(--line); padding-block:48px 50px; grid-template-rows:auto auto 1fr}
+.title{grid-area:title}
+.title p{font-size:17px; margin-top:12px}
+.course-meta{font-size:14px; font-weight:bold; gap:8px 14px; color:var(--muted); margin-bottom:12px}
+.course-meta b{color:var(--link); display:inline-block; background:#e2eeff; border-radius:6px; padding:3px 9px}
+.extra .course-meta b{color:#075b54; background:#d7f3ed}
+.course-meta a{margin-left:auto; font-size:13px; font-weight:600; color:var(--muted)}
+.picture{grid-area:picture}
+.picture p{font:14px/1.55 var(--mono); letter-spacing:0; color:var(--muted); margin-top:9px}
+.controls{grid-area:controls; display:grid; grid-template-columns:auto 1fr; gap:9px 13px; margin-top:20px; font-size:15px; color:#284059}
+.controls dt{font-weight:800; font-size:14px; color:var(--link); letter-spacing:0; padding-top:1px}
+.steps{grid-area:files; margin-top:22px}
+.steps h3{font-size:14px; color:var(--muted); margin-bottom:7px; font-weight:600}
+.file{gap:16px; padding:15px 10px; margin-inline:-10px; position:relative; border-top:1px solid var(--line); color:var(--ink)}
+.file:last-of-type{border-bottom:1px solid var(--line)}
+.file:hover,.file.found{background:var(--wash); color:var(--ink)}
+.file:hover .step,.file.found .step{background:white}
+.file:hover .download,.file.found .download{background:var(--blue); color:white}
+.file .step,.file .download{display:grid; place-items:center; flex:0 0 auto; border-radius:50%}
+.file .step{background:#ebf0f5; width:38px; height:38px; font:700 16px var(--mono); color:#364e6a}
+.file .name{flex:1; line-height:1.45}
+.file .name b{font-size:16px}
+.file .name small{display:block; margin-top:3px; font:13px/1.45 var(--mono); letter-spacing:0; color:var(--muted)}
+.file .page{display:flex; flex-direction:column; align-items:end; white-space:nowrap; line-height:1.5; font-weight:700; font-size:15px}
+.file .page span{font-size:13px; color:var(--muted); font-weight:500}
+.file .download{width:34px; height:34px; color:var(--blue)}
+.file:last-of-type .step{color:var(--teal); background:#dcf3ed}
+.file:last-of-type .page span{font-weight:700; color:var(--teal)}
+.run{display:flex; flex-wrap:wrap; gap:4px 22px; color:var(--muted); font-size:14px; margin-top:15px}
+.run b{font-weight:700; margin-right:5px; color:var(--ink)}
+.extra .run+p{color:var(--muted); font-size:14px; margin-top:15px}
+.quest{background:#e3f2ef; border-radius:var(--radius); display:grid; grid-template-columns:.95fr 1.05fr; gap:6%; padding:38px}
+.quest .eyebrow{color:#125950}
+.quest h2{margin-block:12px 16px; font-size:clamp(26px,2.8vw,34px)}
+.quest p{font-size:15px; color:#25475a}
+.quest ol{padding-left:24px}
+.quest li+li{margin-top:10px}
+.quest li::marker{color:var(--teal); font-weight:800}
+.quest li b{color:#055e57}
+.help{display:grid; grid-template-columns:.5fr 1fr; gap:5%; margin:62px 0 74px}
+.help p{color:var(--muted); margin-top:12px}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+details p{padding:0 32px 20px 0}
+details[open] summary{color:var(--link); padding-bottom:0}
+summary{display:flex; align-items:center; justify-content:space-between; gap:16px; font-size:17px; font-weight:700; list-style:none; padding:16px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+"; font:22px var(--mono); color:var(--link)}
+details[open] summary:after{content:"−"}
+footer{border-top:1px solid var(--line); padding:24px 0 42px; font-size:14px; color:var(--muted); flex-wrap:wrap}
+.footlinks{flex-wrap:wrap}
+.footlinks a{font-weight:600}
+@media(max-width:980px){
+  .wrap{width:92%}
+  .editions{gap:14px}
+  .editions .previous{padding-left:14px}
+  .editions .old{gap:3px 12px}
+  .hero{gap:4%; padding-block:34px 26px}
+  .author{margin-bottom:15px}
+  .index{justify-content:center; gap:4px 23px; padding:14px 0}
+  .finder{gap:12px 18px; padding:18px 20px}
+  .finder output{padding-left:18px; flex-basis:250px}
+  .row{gap:10px 14px}
+  .course{grid-template-columns:.87fr 1.13fr; column-gap:4%}
+  .file{gap:9px; padding:13px 5px; margin-inline:-5px}
+  .file .name b{font-size:15px}
+  .run{gap:3px 12px; font-size:13px}
+  .quest{padding:28px; gap:4%}
+}
+@media(max-width:780px){
+  .wrap{width:min(92%,600px)}
+  header{padding-block:16px}
+  header nav{gap:16px}
+  .editions{grid-template-columns:1fr; gap:7px; padding:14px 16px; font-size:14px}
+  .editions .old span{width:100%}
+  .editions .previous{padding-left:0; border:0; border-top:1px solid #ccd9e3; padding-top:7px}
+  .hero{grid-template-columns:1fr; gap:25px; padding:31px 0 20px}
+  .hero h1{margin:12px 0 10px}
+  .hero h1 br{display:none}
+  .hero .lead+p{max-width:100%}
+  .author{font-size:14px}
+  .actions{margin-top:20px; gap:14px 18px}
+  .finder{flex-direction:column; align-items:stretch; gap:10px}
+  .finder output{font-size:14px; padding:0; border:0; flex:0 1 auto}
+  .row{justify-content:space-between}
+  .guide{grid-template-columns:1fr; gap:18px; padding-block:26px}
+  .guide h3{margin-bottom:4px}
+  .course{grid-template-columns:1fr; grid-template-rows:auto; grid-template-areas:"title" "picture" "files" "controls"; padding-block:32px}
+  .course-meta{margin-bottom:8px}
+  .picture{margin-top:16px}
+  .picture p{font-size:13px}
+  .steps{margin-top:18px}
+  .controls{padding:16px; background:var(--soft); border-radius:10px}
+  .quest,.help{grid-template-columns:1fr; gap:20px; padding:24px}
+  .help{padding:0; margin-block:38px 48px}
+  .quest li{font-size:15px}
+  .help p{margin-top:8px}
+}
+@media(max-width:530px){
+  .brand{gap:7px; font-size:16px}
+  .brand svg{width:30px; height:30px}
+  .brand span{padding-left:9px; font-size:13px}
+  header nav{font-size:14px; gap:12px}
+  header nav a:first-child{display:none}
+  .editions{padding:12px 14px}
+  .hero h1 br{display:inline}
+  .btn{padding:11px 16px}
+  .actions{font-size:14px}
+  .finder{padding:16px}
+  .row{flex-direction:column; align-items:start}
+  .searchbox{width:100%}
+  .searchbox input{width:100%; min-width:0}
+  .searchbox .unit{left:auto; right:128px}
+  .searchbox .btn{min-width:104px}
+  .index{display:grid; grid-template-columns:repeat(3,1fr); gap:2px 5px; font-size:14px}
+  .index a{text-align:center; padding:9px 0; border-radius:6px; background:#f2f5f7}
+  .index a:last-child{grid-column:span 2}
+  .index a:nth-last-child(-n+2){background:#e1edf9}
+  .file{gap:8px}
+  .file .step{width:30px; height:30px; font-size:14px}
+  .file .download{width:28px; height:28px}
+  .file .name small{font-size:12px}
+  .course-meta{font-size:13px; gap:8px}
+  .title p{font-size:16px}
+  .controls{font-size:14px; padding:12px; gap:8px}
+  .run{gap:4px 15px}
+  .quest{padding:20px}
+}
+@media(max-width:365px){
+  .brand span{display:none}
+  .hero h1{font-size:38px}
+  .actions{gap:10px}
+  .actions .btn{padding:11px 10px}
+  .file .step{width:26px; height:26px}
+  .file .download{width:23px}
+  .file .download svg{width:18px}
+  .file .name b{font-size:14px}
+  .course-meta a{font-size:12px}
+  .index{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  a,button,.download{transition:background-color .15s, color .15s}
+}
+@media print{
+  body{background:white}
+  .wrap{width:100%}
+  .finder,.display-nav,.index,.course-meta a,header nav,.actions{display:none}
+  .course,.quest,details{break-inside:avoid}
+  .file{padding-block:7px}
+}
+</style>
+</head>
+<body id="begin">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="m5 19 14-14M7 5h12v12"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="M20 12H4m6 6-6-6 6-6"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1ZM12 6v14"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+</svg>
+<a class="skip" href="#jump">쪽수로 파일 찾기</a>
+<header class="wrap">
+  <a class="brand" href="#begin">
+    <svg aria-hidden="true" viewBox="0 0 36 36"><path fill="#2ab9b3" d="M2 9.5 18 1l16 8.5-16 8.3Z"/><path fill="#0861c8" d="M2 11.8 17 20v15L2 26.4Z"/><path fill="#173861" d="m19 20 15-8.2v14.6L19 35Z"/><circle cx="10" cy="23" r="2.3" fill="#fff"/></svg>
+    <strong>아이스큐브랩</strong><span>단계별 실습실</span>
+  </a>
+  <nav aria-label="도움말과 저장소"><a href="#help">문제 해결</a><a href="https://github.com/ingunbi/vr-content-studio-samples">GitHub <svg aria-hidden="true" width="15" height="15"><use href="#out"/></svg></a></nav>
+</header>
+<main class="wrap">
+  <aside class="editions" aria-labelledby="old-title">
+    <h2 id="old-title">구판의 QR로 오셨나요?</h2>
+    <div class="old"><span>다섯 작품으로 배우는 공간·상호작용·소리</span>
+      <a href="https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.0.0">원본 실습 v1.0.0</a>
+      <a href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.0.0/VR-Studio-Windows-x64.zip" download><svg aria-hidden="true" width="16" height="16"><use href="#download"/></svg>Windows 실행본 ZIP</a>
+    </div>
+    <a class="previous" href="https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.3.1">세 게임판 실습 v1.3.1 <svg aria-hidden="true" width="15" height="15"><use href="#out"/></svg></a>
+  </aside>
+  <div class="hero">
+    <div>
+      <div class="eyebrow">UNREAL ENGINE 5.9 &nbsp;·&nbsp; v1.4.0</div>
+      <h1>VR 가상현실 <br>콘텐츠 제작</h1>
+      <p class="author">김인권 지음</p>
+      <p class="lead">블루프린트로 만드는 VR 게임 세 편과 심화 실습 두 편</p>
+      <p>키보드로 원반을 움직이는 연습부터 시작합니다. 말렛으로 퍽을 치고, 새총으로 풍선을 맞히고, 릴을 돌려 물고기를 낚아 보세요.</p>
+      <div class="actions">
+        <a class="btn" href="#first">첫 연습 시작하기 <svg aria-hidden="true" width="18" height="18"><use href="#next"/></svg></a>
+        <a href="Steps-UE59.pdf">실습 안내 PDF · 8쪽 <svg aria-hidden="true" width="15" height="15"><use href="#out"/></svg></a>
+      </div>
+    </div>
+    <figure aria-label="완성 장면">
+      <a href="#fish" id="showcase" tabindex="-1"><img src="course-fish.png" width="1500" height="900" alt="괴물 낚시에서 낚아 올린 달빛 가오리" fetchpriority="high"></a>
+      <figcaption>
+        <span aria-live="polite" aria-atomic="true">게임 화면 <a href="#fish" id="featured">괴물 낚시 <svg aria-hidden="true" width="15" height="15"><use href="#out"/></svg></a></span>
+        <div class="display-nav" hidden>
+          <button type="button" id="back" aria-label="이전 게임"><svg aria-hidden="true" width="20" height="20"><use href="#prev"/></svg></button>
+          <button type="button" id="forward" aria-label="다음 게임"><svg aria-hidden="true" width="20" height="20"><use href="#next"/></svg></button>
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+  <aside class="finder" aria-label="본문 쪽수 검색">
+    <form id="jump" class="row" novalidate>
+      <label for="pn"><svg aria-hidden="true" width="22" height="22"><use href="#book"/></svg> 지금 읽는 쪽</label>
+      <div class="searchbox">
+        <input type="number" id="pn" name="page" inputmode="numeric" placeholder="예) 142" min="1" max="300" step="1" required>
+        <span class="unit" aria-hidden="true">쪽</span>
+        <button class="btn" type="submit">파일 찾기</button>
+      </div>
+    </form>
+    <output id="ans" for="pn" aria-live="polite" aria-atomic="true">1~300쪽 중 한 쪽을 입력하면 이어서 만들 파일이나 점검할 항목을 안내합니다.</output>
+    <noscript>검색을 사용하려면 자바스크립트를 켜세요. 아래 목록에서도 쪽수별 파일을 받을 수 있습니다.</noscript>
+  </aside>
+  <nav class="index" aria-label="실습 바로 가기">
+    <a href="#first">첫 연습</a><a href="#rink">빙하 리그</a><a href="#harbor">부두의 포수</a><a href="#fish">괴물 낚시</a>
+    <a href="#orbit">궤도 정비소</a><a href="#ferry">해협 우편선</a><a href="#quest3">퀘스트 3</a><a href="#help">문제 해결</a>
+  </nav>
+  <div class="guide" id="setup">
+    <div><h3><span>01</span>시작할 때</h3><p>Windows PC에 언리얼 엔진 5.9를 설치하세요. 실습마다 <b>00</b>만 받아 ZIP을 모두 풀고 <code>.uproject</code> 파일을 엽니다.</p></div>
+    <div><h3><span>02</span>이어서 만들 때</h3><p>같은 폴더에 계속 저장하세요. 중간 단계부터 시작하거나 내 그래프와 비교할 때만 해당 단계의 ZIP을 새 폴더에 풉니다.</p></div>
+    <div><h3><span>03</span>완성본을 해 볼 때</h3><p>첫 연습과 심화 두 편은 <b>01</b>, 기본 게임 세 편은 <b>03</b>을 받으세요. 첫 연습은 편집기에서, 게임은 <code>_PC.cmd</code>로 시작합니다.</p></div>
+  </div>
+  <section id="first" class="course" aria-labelledby="title-first">
+    <div class="title">
+      <div class="course-meta"><b>준비</b> 9~38쪽 <a href="#jump">쪽수 찾기 <svg aria-hidden="true" width="14" height="14"><use href="#up"/></svg></a></div>
+      <h2 id="title-first">첫 연습</h2>
+      <p>바닥과 재질 네 가지가 들어 있는 파일을 엽니다. 블루프린트로 원반을 만들고 키를 누를 때와 뗄 때의 움직임을 비교하세요.</p>
+    </div>
+    <div class="picture">
+      <img src="course-first.png" width="1500" height="900" alt="파란 바닥 위에서 끝까지 움직인 분홍색 원반" loading="lazy" decoding="async">
+      <p>First.uproject · L_First · BP_First</p>
+    </div>
+    <div class="steps">
+      <h3>단계별 ZIP 내려받기</h3>
+      <a class="file" id="first-00" data-page="9" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.4.0/First_00.zip" download>
+        <span class="step">00</span><span class="name"><b>바닥과 재질 네 가지</b><small>First_00.zip</small></span>
+        <span class="page">9쪽<span>시작</span></span><span class="download"><svg aria-hidden="true" width="21" height="21"><use href="#download"/></svg></span>
+      </a>
+      <a class="file" id="first-01" data-page="38" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.4.0/First_01.zip" download>
+        <span class="step">01</span><span class="name"><b>움직이고 멈추는 원반</b><small>First_01.zip</small></span>
+        <span class="page">38쪽<span>완성</span></span><span class="download"><svg aria-hidden="true" width="21" height="21"><use href="#download"/></svg></span>
+      </a>
+      <div class="run"><span><b>실행</b>First.uproject를 열고 Play를 누르세요.</span></div>
+    </div>
+    <dl class="controls" aria-label="완성본 조작법">
+      <dt>PC</dt><dd>편집기에서 Play를 누른 뒤 화면을 클릭하세요. <kbd>D</kbd>를 누르면 원반이 오른쪽으로 움직이고, 손을 떼면 멈춥니다. <kbd>R</kbd>을 누르면 가운데로 돌아옵니다.</dd>
+    </dl>
+  </section>
+  <section id="rink" class="course" aria-labelledby="title-rink">
+    <div class="title">
+      <div class="course-meta"><b>하</b> 39~98쪽 <a href="#jump">쪽수 찾기 <svg aria-hidden="true" width="14" height="14"><use href="#up"/></svg></a></div>
+      <h2 id="title-rink">빙하 리그</h2>
+      <p>주황색 손잡이가 달린 말렛으로 퍽을 쳐 보세요. 맞은편 펭귄보다 먼저 다섯 골을 넣으면 이깁니다.</p>
+    </div>
+    <div class="picture">
+      <img src="course-rink.png" width="1500" height="900" alt="펭귄이 지키는 골문과 퍽, 말렛이 놓인 에어하키 경기장" loading="lazy" decoding="async">
+      <p>ArcadeLab.uproject · L_Rink · BP_Rink</p>
+    </div>
+    <div class="steps">
+      <h3>단계별 ZIP 내려받기</h3>
+      <a class="file" id="rink-00" data-page="39" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.4.0/Rink_00.zip" download>
+        <span class="step">00</span><span class="name"><b>빙판과 경기장 부품</b><small>Rink_00.zip</small></span>
+        <span class="page">39쪽<span>시작</span></span><span class="download"><svg aria-hidden="true" width="21" height="21"><use href="#download"/></svg></span>
+      </a>
+      <a class="file" id="rink-01" data-page="50" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.4.0/Rink_01.zip" download>
+        <span class="step">01</span><span class="name"><b>키보드로 움직이는 말렛</b><small>Rink_01.zip</small></span>
+        <span class="page">50쪽<span>이어서</span></span><span class="download"><svg aria-hidden="true" width="21" height="21"><use href="#download"/></svg></span>
+      </a>
+      <a class="file" id="rink-02" data-page="75" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.4.0/Rink_02.zip" download>
+        <span class="step">02</span><span class="name"><b>서브와 득점 판정</b><small>Rink_02.zip</small></span>
+        <span class="page">75쪽<span>이어서</span></span><span class="download"><svg aria-hidden="true" width="21" height="21"><use href="#download"/></svg></span>
+      </a>
+      <a class="file" id="rink-03" data-page="98" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.4.0/Rink_03.zip" download>
+        <span class="step">03</span><span class="name"><b>펭귄과 겨루는 VR 경기</b><small>Rink_03.zip</small></span>
+        <span class="page">98쪽<span>완성</span></span><span class="download"><svg aria-hidden="true" width="21" height="21"><use href="#download"/></svg></span>
+      </a>
+      <div class="run"><span><b>PC</b><code>01_Rink_PC.cmd</code></span><span><b>VR</b><code>01_Rink_VR.cmd</code></span></div>
+    </div>
+    <dl class="controls" aria-label="완성본 조작법">
+      <dt>PC</dt><dd><kbd>스페이스바</kbd>로 시작하세요. <kbd>A</kbd>와 <kbd>D</kbd>로 말렛을 좌우로 옮겨 퍽을 막고, <kbd>W</kbd>와 <kbd>S</kbd>로 앞뒤로 움직여 쳐냅니다.</dd>
+      <dt>VR</dt><dd>오른손을 편하게 두고 그립을 한 번 쥐었다 놓으세요. 말렛이 손을 따라옵니다. 그립을 다시 쥐면 점수는 그대로 두고 말렛이 가운데로 돌아옵니다.</dd>
+    </dl>
+  </section>
+  <section id="harbor" class="course" aria-labelledby="title-harbor">
+    <div class="title">
+      <div class="course-meta"><b>중</b> 99~168쪽 <a href="#jump">쪽수 찾기 <svg aria-hidden="true" width="14" height="14"><use href="#up"/></svg></a></div>
+      <h2 id="title-harbor">부두의 포수</h2>
+      <p>열 발 안에 해적 풍선 여섯 개를 터뜨리세요. 멈춰 있는 풍선 세 개를 모두 맞히면 움직이는 풍선 세 개가 나타납니다.</p>
+    </div>
+    <div class="picture">
+      <img src="course-harbor.png" width="1500" height="900" alt="새총으로 해적 풍선을 조준하는 장면과 위쪽의 HIT, BALLS 점수판" loading="lazy" decoding="async">
+      <p>ArcadeLab.uproject · L_Harbor · BP_Slingshot</p>
+    </div>
+    <div class="steps">
+      <h3>단계별 ZIP 내려받기</h3>
+      <a class="file" id="harbor-00" data-page="99" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.4.0/Harbor_00.zip" download>
+        <span class="step">00</span><span class="name"><b>새총을 만들 부두와 부품</b><small>Harbor_00.zip</small></span>
+        <span class="page">99쪽<span>시작</span></span><span class="download"><svg aria-hidden="true" width="21" height="21"><use href="#download"/></svg></span>
+      </a>
+      <a class="file" id="harbor-01" data-page="115" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.4.0/Harbor_01.zip" download>
+        <span class="step">01</span><span class="name"><b>고무줄을 당길 수 있는 새총</b><small>Harbor_01.zip</small></span>
+        <span class="page">115쪽<span>이어서</span></span><span class="download"><svg aria-hidden="true" width="21" height="21"><use href="#download"/></svg></span>
+      </a>
+      <a class="file" id="harbor-02" data-page="142" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.4.0/Harbor_02.zip" download>
+        <span class="step">02</span><span class="name"><b>풍선 명중과 점수 판정</b><small>Harbor_02.zip</small></span>
+        <span class="page">142쪽<span>이어서</span></span><span class="download"><svg aria-hidden="true" width="21" height="21"><use href="#download"/></svg></span>
+      </a>
+      <a class="file" id="harbor-03" data-page="168" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.4.0/Harbor_03.zip" download>
+        <span class="step">03</span><span class="name"><b>양손으로 쏘는 새총과 움직이는 표적</b><small>Harbor_03.zip</small></span>
+        <span class="page">168쪽<span>완성</span></span><span class="download"><svg aria-hidden="true" width="21" height="21"><use href="#download"/></svg></span>
+      </a>
+      <div class="run"><span><b>PC</b><code>02_Harbor_PC.cmd</code></span><span><b>VR</b><code>02_Harbor_VR.cmd</code></span></div>
+    </div>
+    <dl class="controls" aria-label="완성본 조작법">
+      <dt>PC</dt><dd><kbd>F</kbd>를 누른 채 <kbd>스페이스바</kbd>를 눌러 고무줄을 당기세요. <kbd>A</kbd> <kbd>D</kbd> <kbd>W</kbd> <kbd>S</kbd>로 겨눈 뒤 스페이스바를 먼저 놓으면 발사하고, F를 먼저 놓으면 취소합니다.</dd>
+      <dt>VR</dt><dd>왼손 그립으로 새총을 잡으세요. 오른손 그립을 쥐고 왼손보다 7cm 이상 뒤로 당긴 뒤 오른손 그립만 놓으세요. 표적 위의 HIT와 BALLS가 명중 수와 남은 공입니다.</dd>
+    </dl>
+  </section>
+  <section id="fish" class="course" aria-labelledby="title-fish">
+    <div class="title">
+      <div class="course-meta"><b>상</b> 169~258쪽 <a href="#jump">쪽수 찾기 <svg aria-hidden="true" width="14" height="14"><use href="#up"/></svg></a></div>
+      <h2 id="title-fish">괴물 낚시</h2>
+      <p>찌가 잠길 때 낚싯대를 들어 올리세요. 물고기 네 종류의 입질과 줄을 당기는 힘이 다릅니다. 한 마리씩 낚을 때마다 최고 길이와 마릿수를 확인하세요.</p>
+    </div>
+    <div class="picture">
+      <img src="course-fish.png" width="1500" height="900" alt="괴물 낚시에서 낚아 올린 달빛 가오리" loading="lazy" decoding="async">
+      <p>ArcadeLab.uproject · L_Fish · BP_ReefAngler</p>
+    </div>
+    <div class="steps">
+      <h3>단계별 ZIP 내려받기</h3>
+      <a class="file" id="fish-00" data-page="169" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.4.0/Fish_00.zip" download>
+        <span class="step">00</span><span class="name"><b>낚싯대와 릴이 놓인 부두</b><small>Fish_00.zip</small></span>
+        <span class="page">169쪽<span>시작</span></span><span class="download"><svg aria-hidden="true" width="21" height="21"><use href="#download"/></svg></span>
+      </a>
+      <a class="file" id="fish-01" data-page="193" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.4.0/Fish_01.zip" download>
+        <span class="step">01</span><span class="name"><b>찌 던지기와 챔질</b><small>Fish_01.zip</small></span>
+        <span class="page">193쪽<span>이어서</span></span><span class="download"><svg aria-hidden="true" width="21" height="21"><use href="#download"/></svg></span>
+      </a>
+      <a class="file" id="fish-02" data-page="220" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.4.0/Fish_02.zip" download>
+        <span class="step">02</span><span class="name"><b>네 어종을 낚는 PC 게임</b><small>Fish_02.zip</small></span>
+        <span class="page">220쪽<span>이어서</span></span><span class="download"><svg aria-hidden="true" width="21" height="21"><use href="#download"/></svg></span>
+      </a>
+      <a class="file" id="fish-03" data-page="258" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.4.0/Fish_03.zip" download>
+        <span class="step">03</span><span class="name"><b>양손으로 릴 감기와 기록 저장</b><small>Fish_03.zip</small></span>
+        <span class="page">258쪽<span>완성</span></span><span class="download"><svg aria-hidden="true" width="21" height="21"><use href="#download"/></svg></span>
+      </a>
+      <div class="run"><span><b>PC</b><code>03_Fish_PC.cmd</code></span><span><b>VR</b><code>03_Fish_VR.cmd</code></span></div>
+    </div>
+    <dl class="controls" aria-label="완성본 조작법">
+      <dt>PC</dt><dd><kbd>F</kbd>로 낚싯대를 들고 <kbd>스페이스바</kbd>로 찌를 던지세요. ‘지금!’이 뜨면 스페이스바를 한 번 더 누릅니다. <kbd>R</kbd>로 릴을 감되, 줄이 팽팽해지면 키를 놓으세요.</dd>
+      <dt>VR</dt><dd>오른손 그립으로 대를 잡고 오른쪽 검지 트리거로 던지세요. 찌가 잠길 때 오른손을 6cm 이상 듭니다. 왼손 그립으로 릴의 주황색 손잡이를 잡고 원을 그리며 감으세요.</dd>
+    </dl>
+  </section>
+  <section id="orbit" class="course extra" aria-labelledby="title-orbit">
+    <div class="title">
+      <div class="course-meta"><b>심화 1</b> 259~273쪽 <a href="#jump">쪽수 찾기 <svg aria-hidden="true" width="14" height="14"><use href="#up"/></svg></a></div>
+      <h2 id="title-orbit">궤도 정비소</h2>
+      <p>코어와 고리의 중심을 맞추고 화살표를 같은 방향으로 돌려 회로 세 개를 복구하세요. 잘못 놓을 때마다 퓨즈가 하나씩 줄어듭니다.</p>
+    </div>
+    <div class="picture">
+      <img src="course-orbit.png" width="1500" height="900" alt="코어와 고리의 위치와 방향을 맞추는 궤도 정비소" loading="lazy" decoding="async">
+      <p>ArcadeLab.uproject · L_Orbit · BP_Orbit</p>
+    </div>
+    <div class="steps">
+      <h3>단계별 ZIP 내려받기</h3>
+      <a class="file" id="orbit-00" data-page="259" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.4.0/Orbit_00.zip" download>
+        <span class="step">00</span><span class="name"><b>코어 이동과 회전</b><small>Orbit_00.zip</small></span>
+        <span class="page">259쪽<span>시작</span></span><span class="download"><svg aria-hidden="true" width="21" height="21"><use href="#download"/></svg></span>
+      </a>
+      <a class="file" id="orbit-01" data-page="273" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.4.0/Orbit_01.zip" download>
+        <span class="step">01</span><span class="name"><b>정렬 판정과 회로 세 개 복구</b><small>Orbit_01.zip</small></span>
+        <span class="page">273쪽<span>완성</span></span><span class="download"><svg aria-hidden="true" width="21" height="21"><use href="#download"/></svg></span>
+      </a>
+      <div class="run"><span><b>PC</b><code>04_Orbit_PC.cmd</code></span><span><b>VR</b><code>04_Orbit_VR.cmd</code></span></div>
+      <p>00에서는 코어를 옮기고 돌릴 수 있습니다. <code>CheckFit</code>과 <code>TryDock</code>을 연결해 손을 놓을 때 결합되도록 만드세요.</p>
+    </div>
+    <dl class="controls" aria-label="완성본 조작법">
+      <dt>PC</dt><dd><kbd>F</kbd>를 누른 채 <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>로 코어를 옮기고 <kbd>Q</kbd>와 <kbd>E</kbd>로 돌리세요. 중심과 방향이 맞을 때 F를 놓아 결합합니다. <kbd>R</kbd>로 다시 시작합니다.</dd>
+      <dt>VR</dt><dd>왼손 그립을 쥐고 코어를 옮기세요. 오른손 그립을 쥐고 왼손을 중심으로 오른손을 돌립니다. 방향을 맞춘 뒤 왼손 그립을 놓으세요. 오른손 검지 트리거로 다시 시작합니다.</dd>
+    </dl>
+  </section>
+  <section id="ferry" class="course extra" aria-labelledby="title-ferry">
+    <div class="title">
+      <div class="course-meta"><b>심화 2</b> 274~288쪽 <a href="#jump">쪽수 찾기 <svg aria-hidden="true" width="14" height="14"><use href="#up"/></svg></a></div>
+      <h2 id="title-ferry">해협 우편선</h2>
+      <p>42초 안에 정거장 세 곳에 편지를 한 통씩 보내세요. 우체통 앞에서 배의 위치를 맞추고 속도를 줄여야 편지를 건넬 수 있습니다.</p>
+    </div>
+    <div class="picture">
+      <img src="course-ferry.png" width="1500" height="900" alt="조타륜과 속도 레버를 조작해 정거장에 편지를 보내는 해협 우편선" loading="lazy" decoding="async">
+      <p>ArcadeLab.uproject · L_Ferry · BP_Ferry</p>
+    </div>
+    <div class="steps">
+      <h3>단계별 ZIP 내려받기</h3>
+      <a class="file" id="ferry-00" data-page="274" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.4.0/Ferry_00.zip" download>
+        <span class="step">00</span><span class="name"><b>조타와 속도 조절</b><small>Ferry_00.zip</small></span>
+        <span class="page">274쪽<span>시작</span></span><span class="download"><svg aria-hidden="true" width="21" height="21"><use href="#download"/></svg></span>
+      </a>
+      <a class="file" id="ferry-01" data-page="288" href="https://github.com/ingunbi/vr-content-studio-samples/releases/download/v1.4.0/Ferry_01.zip" download>
+        <span class="step">01</span><span class="name"><b>정거장 세 곳에 편지 배달</b><small>Ferry_01.zip</small></span>
+        <span class="page">288쪽<span>완성</span></span><span class="download"><svg aria-hidden="true" width="21" height="21"><use href="#download"/></svg></span>
+      </a>
+      <div class="run"><span><b>PC</b><code>05_Ferry_PC.cmd</code></span><span><b>VR</b><code>05_Ferry_VR.cmd</code></span></div>
+      <p>00에서는 배를 조종할 수 있습니다. <code>DockTest</code>와 <code>MailKey</code>를 연결해 배달할 때와 경고를 띄울 때를 구분하세요.</p>
+    </div>
+    <dl class="controls" aria-label="완성본 조작법">
+      <dt>PC</dt><dd><kbd>W</kbd>로 전진하고 <kbd>S</kbd>로 후진합니다. <kbd>A</kbd>와 <kbd>D</kbd>로 좌우를 맞춘 뒤 전진 키를 놓아 속도를 줄이세요. <kbd>스페이스바</kbd>로 발송하고, 게임이 끝나면 같은 키로 다시 시작합니다.</dd>
+      <dt>VR</dt><dd>오른손 그립을 쥐고 앞으로 밀어 출발하세요. 왼손 그립을 쥐고 좌우로 조타하고 오른손을 앞뒤로 움직여 속도를 조절합니다. 오른손 그립을 놓아 감속한 뒤 오른손 검지 트리거로 발송하세요.</dd>
+    </dl>
+  </section>
+  <section class="quest" id="quest3" aria-labelledby="quest-title">
+    <div>
+      <div class="eyebrow">META QUEST 3 &nbsp;·&nbsp; USB QUEST LINK</div>
+      <h2 id="quest-title">퀘스트 3로 시작하기</h2>
+      <p>v1.3.1의 빙하 리그, 부두의 포수, 괴물 낚시 03 완성본은 퀘스트 3를 착용하고 플레이했습니다. Windows PC에서 언리얼 엔진 5.9, DirectX 11, OpenXR를 사용했습니다.</p>
+      <p style="margin-top:12px"><b>심화 두 편은 PC에서만 실행을 확인했습니다.</b> 궤도 정비소와 해협 우편선의 VR 조작법은 블루프린트에 연결한 입력 기준이며, 헤드셋 착용 시험은 아직 하지 않았습니다.</p>
+      <p style="margin-top:16px"><a href="Quest3-UE59.pdf" download><b>퀘스트 3 조작 안내 PDF · A4 한 장</b> <svg aria-hidden="true" width="17" height="17"><use href="#download"/></svg></a></p>
+    </div>
+    <ol>
+      <li>작업한 블루프린트를 <b>컴파일하고 모두 저장</b>한 뒤 편집기와 실행 중인 게임을 닫으세요.</li>
+      <li>PC에서 Meta Quest Link 앱을 열고 퀘스트 3를 USB로 연결하세요. 주변을 정리하고 손목 끈을 채운 뒤 헤드셋에서 Quest Link를 열어 PC를 선택하세요.</li>
+      <li><b>PC VR 화면</b>이 뜨면 방금 작업한 폴더에서 해당 게임의 <code>_VR.cmd</code>를 하나만 실행하세요. 다음 게임으로 넘어갈 때는 먼저 지금 게임을 종료하세요.</li>
+    </ol>
+  </section>
+  <section id="help" class="help" aria-labelledby="help-title">
+    <div>
+      <h2 id="help-title">막혔을 때</h2>
+      <p>지금 보이는 증상부터 찾아보세요.</p>
+      <p><a href="#jump">쪽수로 실습 파일 찾기 <svg aria-hidden="true" width="16" height="16"><use href="#up"/></svg></a></p>
+    </div>
+    <div>
+      <details id="noinput">
+        <summary>00에서 키를 눌러도 반응이 없어요.</summary>
+        <p>게임 화면 안을 한 번 클릭하세요. 첫 연습의 00에는 바닥과 재질만 들어 있습니다. 기본 게임 세 편은 책을 따라 키 입력부터 직접 연결합니다. 심화 두 편은 이동과 조작이 들어 있지만 결합과 발송 판정은 직접 만듭니다. 조작법을 먼저 시험하려면 각 실습의 마지막 ZIP을 받으세요.</p>
+      </details>
+      <details id="blueprint">
+        <summary>실습할 블루프린트가 안 보여요.</summary>
+        <p><code>First.uproject</code> 또는 <code>ArcadeLab.uproject</code>를 열고 Content 아래 Lab 폴더에서 게임 화면 밑에 적힌 BP_ 이름을 찾으세요. 첫 연습의 <code>BP_First</code>는 직접 만듭니다. 그래프가 보이지 않으면 창 위의 Open Full Blueprint Editor를 누르세요.</p>
+      </details>
+      <details id="engine">
+        <summary>실행할 때 UE59_ROOT가 나와요.</summary>
+        <p>PC에 언리얼 엔진 5.9가 설치되어 있어야 합니다. 런처의 라이브러리에서 설치 위치를 찾고 <code>UE_5.9</code> 아래 <code>Engine\Binaries\Win64\UnrealEditor.exe</code>가 있는지 확인하세요. 책 293쪽에서 실제 설치 경로를 지정하고 같은 명령 프롬프트에서 실행하세요.</p>
+      </details>
+      <details id="changes">
+        <summary>편집한 내용이 게임에 안 보여요.</summary>
+        <p>컴파일한 뒤 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>로 모두 저장하고 편집기를 닫으세요. 00에서 계속 만들었다면 00을 풀었던 폴더의 <code>_PC.cmd</code>를 실행합니다. 다른 단계의 ZIP은 내 작업과 별개인 프로젝트입니다.</p>
+      </details>
+      <details id="link">
+        <summary>헤드셋에 게임이 안 떠요.</summary>
+        <p>PC용 게임과 편집기를 닫은 다음 <a href="#quest3">퀘스트 3 연결 순서</a>를 따라 PC VR 화면이 뜨는지 확인하세요. 그다음 <code>_VR.cmd</code>를 실행합니다. 창이 열린 뒤 장면이 뜰 때까지 잠시 기다리세요. 첫 연습은 편집기에서 키보드로 진행합니다.</p>
+      </details>
+      <details id="frame">
+        <summary>헤드셋을 쓰면 화면이 끊겨요.</summary>
+        <p>작업을 저장하고 편집기를 닫은 뒤 게임을 하나만 실행하세요. 책 296쪽에서 <code>stat unit</code>으로 끊기는 순간 길어지는 시간을 찾고, 작업 관리자 성능 탭에서 전용 GPU 메모리 사용량도 확인하세요.</p>
+      </details>
+      <details id="launch">
+        <summary>새총으로 풍선 세 개를 터뜨린 뒤 점선이 사라졌어요.</summary>
+        <p>다음 풍선 세 개가 나올 때까지 기다리세요. 이미 당겼다면 왼손은 그대로 두고 오른손 그립을 놓았다가 다시 쥐세요. PC에서 열 발 시험을 다시 시작할 때는 두 키를 놓고 별이 사라진 뒤 <kbd>R</kbd>을 누르세요.</p>
+      </details>
+      <details id="latch">
+        <summary>낚싯대가 두 번째 F에 반응하지 않아요.</summary>
+        <p>책 173~175쪽에서 F의 Released 핀을 따라가세요. 여기에 연결된 Set PcLatch의 체크를 꺼야 키를 뗄 때 다음 입력을 받을 수 있습니다.</p>
+      </details>
+      <details id="preview">
+        <summary>괴물 낚시 226쪽과 239쪽에서도 _VR.cmd를 여나요?</summary>
+        <p>이 두 실습은 편집기 안에서 합니다. Quest Link를 새로 연결할 때는 저장한 뒤 편집기를 닫으세요. PC VR 화면이 뜨면 작업 중인 <code>ArcadeLab.uproject</code>를 다시 열고 Play 옆의 <b>VR Preview</b>를 선택하세요.</p>
+      </details>
+      <details id="save">
+        <summary>낚시 기록을 어디서 찾나요?</summary>
+        <p>플레이한 폴더의 <code>Saved/SaveGames/SchoolPier_v1.sav</code>에 남습니다. 다른 단계의 ZIP을 새로 풀어도 이 기록은 자동으로 옮겨지지 않습니다.</p>
+      </details>
+      <details id="fit">
+        <summary>고리 안에 넣었는데도 퓨즈가 줄어요.</summary>
+        <p><code>CheckFit</code>에서 두 중심의 거리와 각도 차이를 함께 확인하세요. 완성본은 거리가 6cm 이하이고 각도 차이가 12도 이하일 때 결합합니다. 둘째 고리부터는 고리가 움직이니 왼손을 놓는 순간을 살피세요.</p>
+      </details>
+      <details id="dock">
+        <summary>우체통 옆에서 발송을 눌러도 편지가 안 나가요.</summary>
+        <p>우체통까지의 거리는 앞뒤로 130cm 이하, 좌우로 90cm 이하여야 합니다. 전진 키나 오른손 그립을 놓고 속력을 초당 100cm 이하로 낮추세요. SPD는 반올림한 값이니 발송 준비 표시를 기다리세요. 00에서는 <code>DockTest</code>와 <code>MailKey</code>를 먼저 완성하세요.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <span>아이스큐브랩 &nbsp;·&nbsp; VR 가상현실 콘텐츠 제작</span>
+  <nav class="footlinks" aria-label="전체 자료">
+    <a href="https://github.com/ingunbi/vr-content-studio-samples/releases/tag/v1.4.0">실습 파일 18개 전체 <svg aria-hidden="true" width="14" height="14"><use href="#out"/></svg></a><a href="#begin">맨 위로 <svg aria-hidden="true" width="14" height="14"><use href="#up"/></svg></a>
+  </nav>
+</footer>
+<script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const rows = Array.from(document.querySelectorAll('a.file[data-page]'));
+  const output = byId('ans');
+  const input = byId('pn');
+  const defaultHint = output.textContent;
+  const link = (url, label, isFile = false) => {
+    const a = document.createElement('a');
+    a.textContent = label;
+    a.href = url;
+    if (isFile) a.setAttribute('download','');
+    return a;
+  };
+  function reset() {
+    input.removeAttribute('aria-invalid');
+    output.textContent = defaultHint;
+    rows.forEach(row => row.classList.remove('found'));
+  }
+  const appendix = {
+    292: ['help','조작할 때 생기는 문제'],
+    293: ['engine','엔진 설치 위치 확인'],
+    294: ['changes','편집한 게임 실행하기'],
+    295: ['quest3','퀘스트 3 연결 순서'],
+    296: ['frame','화면 끊김 점검'],
+    297: ['save','낚시 기록 찾기'],
+    298: ['first','실습별 단계 목록'],
+    299: ['help','문제 해결'],
+    300: ['setup','실습 준비 안내']
+  };
+  function find(page) {
+    reset();
+    output.replaceChildren();
+    if (page < 1 || page > 300 || !Number.isInteger(page) || !/^[0-9]+$/.test(input.value)) {
+      output.textContent = '1부터 300까지의 쪽수를 숫자로 입력하세요.';
+      input.setAttribute('aria-invalid','true');
+      input.focus();
+      return;
+    }
+    if (appendix[page]) {
+      const [target, label] = appendix[page];
+      output.append(page+'쪽 · ',link('#'+target,label+' 보기 →'));
+      return;
+    }
+    const row = page < 9 ? rows[0] : page > 288 ? byId('first-01') :
+      rows.filter(item => Number(item.dataset.page) <= page).pop();
+    const course = row.closest('section');
+    const name = course.querySelector('h2').textContent;
+    row.classList.add('found');
+    const title = document.createElement('strong');
+    title.textContent = page < 9 ? '첫 연습은 9쪽부터 시작합니다.' :
+      page > 288 ? '원반 실습 복사본으로 점검하세요.' :
+      name+' · '+row.dataset.page+'쪽부터';
+    const zip = link(row.href,row.querySelector('small').textContent+' ↓',true);
+    output.append(title,zip,link('#'+course.id,'단계 보기 →'));
+    if (page === 226 || page === 239) output.append(link('#preview','VR Preview 안내 →'));
+  }
+  byId('jump').addEventListener('submit', event => {
+    event.preventDefault();
+    find(input.valueAsNumber);
+  });
+  input.addEventListener('input', reset);
+  function reveal() {
+    const target = byId(location.hash.slice(1));
+    if (target && target.tagName === 'DETAILS') target.open = true;
+    if (target === byId('jump')) input.focus({preventScroll:true});
+  }
+  window.addEventListener('hashchange',reveal);
+  reveal();
+  const games = Array.from(document.querySelectorAll('section.course:not(#first)'));
+  let current = games.indexOf(byId('fish'));
+  const photo = byId('showcase');
+  const feature = byId('featured');
+  function show(delta) {
+    current = (current + delta + games.length) % games.length;
+    const game = games[current];
+    const source = game.querySelector('img');
+    const target = photo.querySelector('img');
+    target.src = source.src;
+    target.alt = source.alt;
+    photo.href = feature.href = '#'+game.id;
+    feature.firstChild.textContent = game.querySelector('h2').textContent + ' ';
+  }
+  byId('back').addEventListener('click',() => show(-1));
+  byId('forward').addEventListener('click',() => show(1));
+  document.querySelector('.display-nav').hidden = false;
+})();
+</script>
+</body>
+</html>
